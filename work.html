@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Auti</title>
+  <meta name="description" content="Selected work led by Auti's founder — an internal AI-agent platform, one agent for the whole org, a live graph of the system, plus developer platforms, Kubernetes, and observability for compliance-driven and scaling teams.">
+  <link rel="preload" href="/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body class="bg-canvas text-ink">
+
+  <!-- ─── NAV ─── -->
+  <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+    <nav class="max-w-[1100px] mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-heading text-xl font-extrabold tracking-[-0.03em] hover:opacity-70 transition-opacity duration-150"><span class="text-brand">Au</span><span class="text-ink">ti</span></a>
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="/work.html"    class="text-sm text-ink font-medium">Work</a></li>
+        <li><a href="/about.html"   class="text-sm text-ink-muted hover:text-ink transition-colors duration-150">About</a></li>
+        <li><a href="/cloud-cost-reality-check.html" class="text-sm text-ink-muted hover:text-ink transition-colors duration-150">Reality Check</a></li>
+        <li><a href="/contact.html" class="text-sm text-ink-muted hover:text-ink transition-colors duration-150">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="/contact.html" class="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-brand border border-brand/40 px-4 py-2 rounded-[3px] hover:bg-brand hover:text-white hover:border-brand transition-all duration-200">
+          Get in touch
+        </a>
+        <button id="menu-toggle" class="md:hidden p-2 -mr-1 text-ink-muted hover:text-ink" aria-label="Toggle menu">
+          <svg id="icon-open"  class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden border-t border-hairline bg-canvas">
+      <div class="max-w-[1100px] mx-auto px-6 py-5 flex flex-col gap-1">
+        <a href="/work.html"    class="text-sm text-ink font-medium py-2.5 border-b border-hairline">Work</a>
+        <a href="/about.html"   class="text-sm text-ink-muted hover:text-ink py-2.5 border-b border-hairline">About</a>
+        <a href="/cloud-cost-reality-check.html" class="text-sm text-ink-muted hover:text-ink py-2.5 border-b border-hairline">Reality Check</a>
+        <a href="/contact.html" class="text-sm text-ink-muted hover:text-ink py-2.5 border-b border-hairline">Contact</a>
+        <a href="/contact.html" class="mt-3 inline-flex items-center justify-center text-sm font-medium text-brand border border-brand/40 px-4 py-2.5 rounded-[3px] hover:bg-brand hover:text-white transition-all duration-200">
+          Get in touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ─── PAGE HEADER ─── -->
+    <section class="max-w-[1100px] mx-auto px-6 pt-20 md:pt-28 pb-12">
+      <div class="max-w-2xl fade-up">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-ink-muted mb-4">Selected work</p>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-[-0.02em] leading-[1.1] text-ink">
+          Reliability, from platforms to AI infra.
+        </h1>
+        <p class="mt-6 text-lg text-ink-muted leading-relaxed max-w-lg">
+          I've spent 11+ years in infrastructure, eight of them as an SRE, inside the teams that build these systems. Below is a selection of that work — anonymised where engagements remain confidential. It's my hands-on track record as an engineer, not a client roster.
+        </p>
+      </div>
+    </section>
+
+    <!-- ─── WORK LIST ─── -->
+    <section class="max-w-[1100px] mx-auto px-6 pb-20 md:pb-28">
+      <div class="border-t border-hairline">
+
+        <!-- Work item — Internal AI-agent platform -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">AI Agents · Platform</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">A Governed Platform for Internal AI Agents</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">AI Infra</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Security</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Evals</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                Teams wanted AI agents doing real work — answering questions, reviewing changes, picking up small tasks. Built one at a time, every agent would need its own model keys and its own credentials to chat, code, tickets and the cloud. Nobody could say what an agent was allowed to touch, what it was spending, or whether it was right.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I designed and built the platform end to end, on Kubernetes, with agents running on the Claude Agent SDK. Every model call goes through one gateway (<strong class="text-ink font-medium">LiteLLM</strong>), so budgets and spend are set and attributed in one place. Every tool goes through one <strong class="text-ink font-medium">MCP gateway</strong>, and each call has to clear four layers: a policy check in code, the agent's own identity, the set of tools its gateway exposes, and the credential behind the tool — read-only for almost everything, so nothing above it can turn a read into a write. The few writes that exist are named one by one. Policy lives in code, not in the prompt, and every turn is traced in <strong class="text-ink font-medium">Langfuse</strong>.
+              </p>
+              <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
+                Trust is earned, not assumed. A new use case first answers a dataset of real past asks, then drafts in shadow on live ones, where nobody sees the drafts, and a nightly job compares each draft with what people actually did. Disagreements go to a person to grade, and the grades become new test rows through a pull request. The bar to act is set per category, not per agent — a long streak of real cases with zero false approvals — and hard stops like production, IAM and secrets always go to a person.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                One door for models and one for tools, so access, budgets and spend live in one place, and an agent is a manifest — its tools, limits and models — not another set of credentials to hand out. Whether an agent can be trusted is a measured record, category by category, instead of a feeling.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — One org-wide agent with team context packs -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">AI Agents · Org-wide</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">One Agent for the Whole Org, with Team Context Packs</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">AI Agents</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Context Engineering</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">MCP</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                Who owns this, what breaks if it goes down, why did this deploy fail, is this PR safe to merge — questions like these came from every team and waited on the few people who knew. The usual fix, a separate bot per team, multiplies everything that's hard: access, cost, and knowing whether each one is right.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I built one agent for the whole org instead. It has a single core — persona, platform facts and shared skills — and each team brings a <strong class="text-ink font-medium">context pack</strong>: its notes, runbooks, review rules and skills, with tests for when the pack should apply. Each ask picks its packs from who's asking, the repo it names and the channel it's in, so a team's question carries that team's context without everyone else's. Each kind of task has its own <strong class="text-ink font-medium">skill</strong>, with its own method and output: PR review, root-cause analysis, support questions, ownership, tracing a data flow end to end, change requests, post-deploy checks.
+              </p>
+              <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
+                It reasons over a live <strong class="text-ink font-medium">graph of the whole system</strong> and about a dozen <strong class="text-ink font-medium">MCP servers</strong> — metrics and dashboards, Kubernetes, the cloud account, CI and deploys, the data warehouse, tickets, docs and incidents — almost all read-only. It works in teams' Slack channels, in a portal, on GitHub, and inside Claude Code through a plugin. It reviews pull requests against the owning team's rules and posts a GitHub review, but never approves; it follows a merged change through to where it runs; and asked about an alert or a failed build, it works out the cause, with its evidence and what it didn't check.
+              </p>
+              <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
+                Much of the engineering is around the model. A free rule-based gate and a cheap triage call mean only a real ask pays for a full turn. Who's asking decides what it may do, a private channel's threads stay out of other channels' answers, secrets are scrubbed before anything is posted, and a new channel or use case starts in shadow, where it drafts but doesn't post.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                One agent serves many teams: a fix to the core reaches everyone, while each team owns its own context. It has grown from a single SRE channel to several teams' channels and repos, with support channels running in shadow — and every answer says where it looked.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — Live system graph and the portal around it -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">Platform Graph · Portal</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">A Live Graph of the Whole System, and a Portal Around It</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Knowledge Graph</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Developer Experience</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Cost</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                Neither people nor agents had one current picture of the system — which services exist, who owns them, what they call, where their data lives and what they cost. An agent working an alert had a search box. And what the agents themselves had done was scattered across databases, Slack and the tracing tool.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I built a graph of the entire system in <strong class="text-ink font-medium">Neo4j</strong>: every service and where it's deployed, its owning team and repo, what it calls, the topics and databases it uses, the cloud resources and roles it reaches, its alerts and known vulnerabilities, and each team's cloud cost. It's kept current every few minutes from the live clusters, the repos, the service catalog, the cloud inventory and the vulnerability scanner. Edges carry their source, and a coverage view grades what the graph still doesn't know. Agents read it through a read-only MCP server built for it.
+              </p>
+              <p class="mt-4 text-[15px] text-ink-muted leading-relaxed">
+                Around it I built a small portal behind company sign-in. People explore the map and ask it questions in plain English; the chat is answered by the agent itself, so there's one way of answering, not two. The portal also follows every piece of agent work from the ask through review, merge and deploy, shows what each agent is doing and allowed to do, maps where the cloud bill goes by environment and team, and holds the queue where people grade the agents' disagreements.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                An agent goes from an alert to the service, its neighbours, its owner and where to look for what changed, instead of searching. Engineers ask "what breaks if this goes down?" or "which production services have no owner?" and get an answer from the same map. And there's one place to see what the agents did, and whether they can be trusted.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — Secure AI-agent deployment platform -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">AI Infrastructure · Enterprise</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">Secure Deployment Platform for AI Agents</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">AI Infra</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Platform</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Security</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                As teams started building AI agents, there was no safe, standard way to get them into production. Every developer wired up their own observability, model access, cost controls, and retrieval by hand — and every deployment raised the same unanswered questions: what can it access, how much is it spending, and what is it actually doing once it's live.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I helped build an internal platform where developers build the agent and the platform handles the tooling around it — Langfuse-based observability, a gateway governing model and token usage, and managed RAG for agents to consume. Cost governance, access scoping, and structured telemetry were wired in by default, so the guardrails were part of the platform rather than an afterthought.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                Turned ad-hoc, self-wired agent deployment into a self-serve path that took minutes — with observability, model and cost governance, and retrieval provided by the platform instead of rebuilt by each team.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — ECS→EKS migration + CI/CD platform -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">Health-tech · HITRUST</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">ECS→EKS Migration &amp; CI/CD Platform</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Kubernetes</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Platform</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">CI/CD</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                A compliance-driven health-tech platform (HITRUST) was running client workloads on an ECS setup it had outgrown — scaling and maintenance were increasingly painful, and every team wired up its own release pipeline by hand.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I led automation of the build and release pipelines through a months-long, multi-team migration of client workloads from ECS to EKS — implementing Concord deployment flows for running the platform on Kubernetes and migrating one of the first clients onto the new architecture. Alongside it I built a core library of reusable GitHub Actions that let Java, Node.js, and Python services build, containerise, and push to ECR from a few lines of YAML — with Chainguard base images and Trivy scanning baked in for secure, production-ready artifacts.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                A new service went from days of hand-rolled pipeline plumbing to production-grade CI in minutes of YAML, and manual multi-step releases became automated, repeatable deploys — on a hardened, scalable Kubernetes platform.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — Internal developer platform -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">Developer Platform</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">Internal Developer Platform</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Platform</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Developer Experience</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Cost</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                Developers had no single place to find and stand up what they needed. Service ownership was scattered, build artifacts sat on a third party's premises, and there was no safe, self-serve way to experiment against production-like environments.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I built out an internal developer platform, cumulatively: a <strong class="text-ink font-medium">Backstage</strong> service catalog so teams could discover and own their services; a self-hosted <strong class="text-ink font-medium">Sonatype Nexus</strong> registry, moved off the SaaS-hosted version onto infrastructure the team controlled, for security and control (SSO, Maven/npm/PyPI, and a Go post-setup script for consistent, repeatable setup); dynamic, branch-based sandbox environments so developers could spin up isolated instances in their own namespaces; and an internal portal surfacing cost and usage metrics back to teams.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                One self-serve platform: developers discover services in Backstage, pull artifacts from a secured in-house registry, spin up isolated environments on demand, and see their own cost and usage — instead of waiting on shared environments and stitching tooling together by hand.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Work item — Observability & SRE foundation -->
+        <article class="fade-up border-b border-hairline py-10 md:py-12 grid md:grid-cols-[240px_1fr] gap-6 md:gap-16">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-brand">Reliability</span>
+            <h2 class="mt-2 text-xl font-extrabold tracking-tight text-ink leading-snug">Observability &amp; SRE Foundation</h2>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Observability</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">SRE</span>
+              <span class="text-[11px] text-ink-muted border border-hairline px-2.5 py-1 rounded-sm">Reliability</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The problem</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                Services were reaching production without a consistent way to see what they were doing. Metrics, logs, traces, and profiles were fragmented — and without a proper observability stack, fast diagnosis simply isn't possible. On-call was a pain, and incidents ran on guesswork.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">The work</p>
+              <p class="text-[15px] text-ink-muted leading-relaxed">
+                I helped roll out a comprehensive observability stack on the kube-prometheus-stack — system-wide metrics via Prometheus, Grafana dashboards backed by Loki for logs and Mimir for long-term metric storage in S3, and alerting through Alertmanager. I onboarded teams onto profiling (Pyroscope) and distributed tracing (Tempo), and supported service-level monitoring with exporters and custom metrics.
+              </p>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted mb-2">Outcome</p>
+              <p class="text-[15px] text-ink leading-relaxed font-[450]">
+                One alertable view across metrics, logs, traces, and profiles — turning incident response from per-service guesswork into fast root-cause, and making on-call sustainable. Long-term metrics landed on S3 for durable, cost-efficient retention.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Closing note -->
+        <div class="fade-up py-10 md:py-12">
+          <div class="border border-dashed border-hairline rounded-sm px-8 py-10 text-center max-w-md mx-auto">
+            <p class="text-sm text-ink-muted">Much of my work stays under NDA and is shared by referral.</p>
+            <p class="mt-2 text-sm text-ink-muted">Happy to walk through the details on a call.</p>
+            <a href="/contact.html" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-ink transition-colors duration-150 group">
+              Start a conversation
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── CTA ─── -->
+    <section class="bg-void">
+      <div class="max-w-[1100px] mx-auto px-6 py-20 md:py-28">
+        <div class="max-w-xl fade-up">
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-void-text leading-tight">
+            Have a problem that looks like these?
+          </h2>
+          <p class="mt-5 text-[17px] text-void-muted leading-relaxed">
+            Tell me what you're dealing with. I'll respond with an honest take on whether and how I can help.
+          </p>
+          <a href="/contact.html" class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-void-text border border-void-text/25 px-6 py-3 rounded-[3px] hover:border-void-brand hover:text-void-brand transition-all duration-200 group">
+            Get in touch
+            <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="bg-canvas border-t border-hairline">
+    <div class="max-w-[1100px] mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+      <div>
+        <a href="/" class="font-heading text-xl font-extrabold tracking-[-0.03em] text-ink">Auti</a>
+        <p class="mt-1 text-xs text-ink-muted">© <span id="footer-year"></span> Auti Software Consultancy Services</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-5">
+        <a href="/work.html"           class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Work</a>
+        <a href="/about.html"          class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">About</a>
+        <a href="/cloud-cost-reality-check.html" class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Reality Check</a>
+        <a href="/contact.html"        class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Contact</a>
+        <a href="/open-source.html"    class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Open Source</a>
+        <a href="/for-partners.html"   class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">For Partners</a>
+        <span class="text-ink-muted/30 hidden md:block" aria-hidden="true">|</span>
+        <a href="/privacy-policy.html" class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Privacy</a>
+        <a href="/terms.html"          class="text-xs text-ink-muted hover:text-ink transition-colors duration-150">Terms</a>
+        <span class="text-ink-muted/30 hidden md:block" aria-hidden="true">|</span>
+        <span class="text-xs text-ink-muted">India 🇮🇳</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    toggle?.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
