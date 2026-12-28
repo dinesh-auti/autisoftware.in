@@ -133,6 +133,12 @@
     } else play();
   }
 
+  // Links that open a menu tab, such as Men in the FAQ
+  document.querySelectorAll('[data-open-tab]').forEach(a => a.addEventListener('click', () => {
+    const tab = document.getElementById(a.dataset.openTab);
+    if (tab) select(tab, false);
+  }));
+
   // Request form: every Book, Reserve and Select button leads here
   const bookEl = document.getElementById('book');
   const addSelect = document.getElementById('f-service');
