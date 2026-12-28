@@ -1,0 +1,128 @@
+/* Shared by the three variations: reset, picture slots, tabs,
+   review bar and the wireframe view. Each variation sets the tokens. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; font-size: 1.0625rem; }
+img, svg { display: block; max-inline-size: 100%; }
+h1, h2, h3, p, ul, dl, dd, table, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 200; padding: .75rem 1rem; background: var(--fg); color: var(--bg); }
+.skip:focus { top: 1rem; }
+.logo, .lockup { block-size: auto; }
+
+/* Picture slots: labelled stand-ins until the salon's own photos arrive */
+.slot { position: relative; isolation: isolate; overflow: hidden; background: var(--slot, var(--band)); }
+.slot-label {
+  position: absolute;
+  z-index: 2;
+  padding: .35rem .6rem;
+  font: 500 .875rem/1.3 var(--body);
+  color: var(--label-fg, #fff);
+  background: var(--label-bg, rgb(0 0 0 / .62));
+  inset-inline-start: .75rem;
+  inset-block-end: .75rem;
+}
+.slot-label--top { inset-block-end: auto; inset-block-start: .75rem; inset-inline-start: auto; inset-inline-end: .75rem; }
+
+/* Tabs */
+.tabs { position: relative; display: flex; }
+.tabs [role=tab] { flex: none; min-block-size: 44px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.tab-bar { position: absolute; inset-inline-start: 0; inline-size: var(--w, 0); transform: translateX(var(--x, 0)); pointer-events: none; }
+.panel[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tab-bar { transition: transform 180ms cubic-bezier(.2,.8,.2,1), inline-size 180ms cubic-bezier(.2,.8,.2,1); }
+  .panel.is-in { animation: panel-in 170ms cubic-bezier(.2,.8,.2,1); }
+  .assemble rect { animation: seg 360ms cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 22ms); }
+  .assemble .lockup-sub { animation: fade 360ms ease-out 400ms backwards; }
+  .pre rect, .pre .lockup-sub { opacity: 0; }
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes seg { from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes fade { from { opacity: 0; } }
+
+.prices { list-style: none; padding: 0; }
+.prices li { display: flex; justify-content: space-between; gap: 1rem; }
+.prices li > :last-child, .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Review bar (mock only, remove before launch) */
+.review {
+  position: fixed;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  font: 500 14px/1 ui-sans-serif, system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .18);
+}
+.review :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0 12px;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.review :is([aria-current=page], [aria-pressed=true]) { color: #fff; background: #1a1a1a; }
+.review :is(a, button):hover { text-decoration: underline; }
+.review :is(a, button):focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }
+.review-sep { inline-size: 1px; block-size: 24px; margin-inline: 6px; background: #c4c4c4; }
+
+/* Wireframe view: same layout, no styling, purpose of each block shown */
+html[data-view=wire] {
+  --bg: #fff; --fg: #1a1a1a; --fg-soft: #555; --line: #cfcfcf; --band: #f5f5f5;
+  --dark: #fff; --on-dark: #1a1a1a; --on-dark-soft: #555; --line-dark: #cfcfcf;
+  --accent: #1a1a1a; --accent-fg: #fff;
+  --display: ui-sans-serif, system-ui, sans-serif;
+  --body: ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-sans-serif, system-ui, sans-serif;
+  --dots: ui-sans-serif, system-ui, sans-serif;
+}
+[data-view=wire] :is(h1, h2, h3, .display) { font-stretch: 100% !important; letter-spacing: -0.01em !important; font-weight: 600 !important; text-transform: none !important; }
+[data-view=wire] .slot {
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), #b9b9b9 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), #b9b9b9 50%, transparent calc(50% + .5px)),
+    #ececec !important;
+}
+[data-view=wire] .slot::before, [data-view=wire] .slot::after { display: none !important; }
+[data-view=wire] .slot img { opacity: 0; }
+[data-view=wire] .slot-label { color: #1a1a1a; background: #fff; border: 1px solid #b9b9b9; }
+[data-view=wire] .btn { color: #1a1a1a !important; background: #fff !important; border: 1.5px solid #1a1a1a !important; box-shadow: none !important; }
+[data-view=wire] .btn::before, [data-view=wire] .btn::after { display: none !important; }
+[data-view=wire] .badge { background: #1a1a1a !important; color: #fff !important; }
+[data-view=wire] [data-wire] { position: relative; outline: 1.5px dashed #a3a3a3; outline-offset: -6px; }
+[data-view=wire] [data-wire]::before {
+  content: attr(data-wire);
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+  z-index: 5;
+  max-inline-size: calc(100% - 28px);
+  padding: 5px 9px;
+  font: 500 13px/1.3 ui-monospace, Menlo, monospace;
+  color: #fff;
+  background: #1a1a1a;
+}
+[data-view=wire] header[data-wire]::before { inset-block-start: auto; inset-block-end: 14px; }
+[data-view=wire] *, [data-view=wire] *::before, [data-view=wire] *::after { animation: none !important; transition: none !important; }
+[data-view=wire] .pre :is(rect, .lockup-sub) { opacity: 1; }
