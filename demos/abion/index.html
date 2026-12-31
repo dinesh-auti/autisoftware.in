@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abion Bakers &amp; Cafe, Nere Road, Nashik</title>
+<meta name="description" content="A cafe and bakery under the trees on Nere Road, Nashik. Coffee, pizza, bao, sandwiches and fresh bakes. Since 2010.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400..900&family=Instrument+Serif:ital@0;1&family=Mukta:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#ECE8E1; --concrete-2:#E2DDD4; --ink:#161616; --ink-2:#4B4640; --line:#CFC8BC;
+  --neem:#2E5A39; --neem-2:#24482D; --cream:#FFF6EA; --wall:#B8402B;
+  --font:"Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --wrap:min(1320px,100% - 6vw);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);font-size:1.125rem;line-height:1.6;color:var(--ink);background:var(--concrete);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--neem);outline-offset:3px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* type: heavy capitals with one or two words in Instrument Serif, the last one italic */
+.big{font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(2.5rem,4.6vw,4.5rem)}
+.big em{font:400 1.04em/1 var(--serif);text-transform:none;letter-spacing:-.015em;color:var(--neem)}
+.big em i{font-style:italic}
+.intro{max-width:30em;font-size:1.2rem;line-height:1.5;color:var(--ink-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5em 1.5em;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;border:2px solid transparent;transition:background-color .15s,color .15s,border-color .15s}
+.btn-main{background:var(--neem);color:var(--cream)}
+.btn-main:hover{background:var(--ink)}
+.btn-alt{border-color:var(--ink);color:var(--ink)}
+.btn-alt:hover{background:var(--ink);color:var(--concrete)}
+.btn-sm{min-height:44px;padding:.35em 1.2em;font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.mock{display:inline-block;margin-top:16px;padding:6px 12px;border:1.5px dashed #3B5BDB;background:#EEF2FF;color:#22306B;border-radius:8px;font-size:.88rem;line-height:1.45}
+.mock::before{content:"Mock: ";font-weight:700}
+.hide-notes .mock{display:none}
+.note-toggle{position:fixed;right:16px;bottom:16px;z-index:30;background:#EEF2FF;color:#22306B;border:1.5px dashed #3B5BDB;border-radius:8px;padding:8px 14px;font:700 .9rem var(--font);cursor:pointer}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(236,232,225,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink)}
+.nav-in{display:flex;align-items:center;gap:32px;height:72px}
+.word{margin-right:auto;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;text-transform:uppercase;text-decoration:none}
+.nav nav{display:flex;gap:28px}
+.nav nav a{text-decoration:none;font-weight:600;background:linear-gradient(var(--neem),var(--neem)) 0 100%/0 2px no-repeat;transition:background-size .2s}
+.nav nav a:hover{background-size:100% 2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero-in{position:relative;height:68.5vw}
+.hero-h{position:absolute;left:3vw;top:3.2vw;font-weight:800;line-height:.86;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;font-size:12.7vw;z-index:1}
+.hero-h .h-a{display:block}
+.hero-h em{display:block;margin:.08em 0 0 .05em;font:400 .66em/1 var(--serif);letter-spacing:-.015em;text-transform:none;color:var(--neem)}
+.hero-h em i{font-style:italic}
+.table{position:absolute;left:30vw;top:8vw;width:70vw;aspect-ratio:1680/1428;pointer-events:none}
+.table img{display:block;width:100%;height:auto}
+.table .front{position:absolute;left:22.857%;top:2.66%;width:29.286%;z-index:2}
+.hero-side{position:absolute;left:3vw;top:28vw;z-index:3;max-width:21rem}
+.hero-side .actions{margin-top:22px}
+
+/* Devanagari line under section headings, as on Dirty Loaf */
+.lk{width:fit-content;max-width:100%}
+.lk>.dv{display:flex;align-items:center;justify-content:space-between;gap:.875rem;margin-top:.875rem;font:700 clamp(22px,2.1vw,30px)/1.3 "Anek Devanagari",var(--font);color:var(--ink)}
+.lk>.dv b{flex:none;width:.62em;height:.34em;background:#DE6248;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.menu .lk>.dv,.foot .lk>.dv{color:var(--cream)}
+.menu .lk>.dv b{background:#F2B8A4}
+
+/* sections */
+.sec{padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--ink)}
+#plan{border-top:0;padding-top:clamp(24px,3vw,48px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:clamp(40px,5vw,72px)}
+
+/* plan: three cards, Dirty Loaf drop style: thick outline, studio shot on a flat colour, caps title, Devanagari line */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px)}
+.plan{display:flex;flex-direction:column;padding:clamp(16px,1.6vw,24px);border:3px solid var(--ink);border-radius:28px;background:#E6E1D8}
+.plan .ph{aspect-ratio:1;overflow:hidden;border-radius:18px;background:var(--bd,#d9d2c6)}
+.plan .ph img{width:100%;height:100%;object-fit:cover}
+.plan h3{margin-top:24px;font-weight:800;font-size:clamp(1.5rem,1.9vw,1.9rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.plan .dv{margin-top:6px;font:700 1.3rem/1.2 "Anek Devanagari",var(--font);color:var(--neem)}
+.plan .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:16px;color:var(--ink-2);font-size:1.02rem}
+.plan .meta b{color:var(--ink);font-size:1.35rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.plan .say{margin-top:12px;color:var(--ink-2);font-size:1.05rem;line-height:1.5}
+.order{margin-top:auto;padding-top:18px}
+.order ul{border:1.5px solid var(--ink);border-radius:16px;padding:6px 16px;background:var(--concrete)}
+.order li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-weight:600;font-size:1rem}
+.order li+li{border-top:1px solid var(--line)}
+.order li::after{content:"";order:1;flex:1;border-bottom:1.5px dotted #9b9488;transform:translateY(-4px)}
+.order li b{order:2;font-variant-numeric:tabular-nums}
+.order .k{display:block;margin:0 0 8px 4px;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neem)}
+.plan .actions{margin-top:16px}
+.plan:not(:has(.actions)) .order{padding-bottom:60px}
+.plan .actions .btn{width:100%}
+
+/* menu: a deep green block, set like the printed card */
+.menu{background:var(--neem);color:var(--cream);border-top:0}
+.menu .big{color:var(--cream)}
+.menu .big em{color:#CFE3C9}
+.menu .intro{color:#DCEAD9}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{font:600 1rem var(--font);color:var(--cream);background:transparent;border:1.5px solid rgba(255,246,234,.5);border-radius:999px;padding:9px 18px;cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--cream);color:var(--neem);border-color:var(--cream)}
+.filter:hover{border-color:var(--cream)}
+.legend{display:flex;gap:18px;margin-top:14px;font-size:.9rem;color:#DCEAD9}
+.legend span{display:flex;align-items:center;gap:7px}
+.courses{columns:2;column-gap:clamp(40px,6vw,96px)}
+.course{break-inside:avoid;margin-bottom:44px}
+.course h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-weight:800;font-size:clamp(1.5rem,1.9vw,1.9rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase;padding-bottom:14px;border-bottom:2px solid var(--cream)}
+.course h3 small{font:600 .9rem var(--font);text-transform:none;letter-spacing:0;color:#CFE3C9}
+.dish{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,246,234,.18)}
+.dish .n{font-weight:700}
+.dish .p{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dish .p.ask{font:italic 400 1.15rem var(--serif)}
+.dish .d{grid-column:2/4;font-size:.95rem;color:#CFE3C9}
+.mk{width:13px;height:13px;border:1.5px solid;border-radius:2px;display:grid;place-items:center;transform:translateY(1px)}
+.mk::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.mk.veg{color:#7FD08A}.mk.nv{color:#F08A6E}
+.menu .mock{background:#EEF2FF}
+
+
+/* plan layout B: tabs, one plan at a time */
+.pv{display:none}
+html[data-plan=old] .pv-old,html[data-plan=a] .pv-a,html[data-plan=b] .pv-b{display:block}
+.k2{display:block;font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.ol li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-weight:600;font-size:1rem}
+.ol li+li{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.ol li::after{content:"";order:1;flex:1;border-bottom:1.5px dotted currentColor;opacity:.45;transform:translateY(-4px)}
+.ol li b{order:2;font-variant-numeric:tabular-nums}
+.ol ul{margin-top:6px;border-top:1.5px solid color-mix(in srgb,currentColor 45%,transparent)}
+.pb-tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.pb-tabs button{font:800 1rem var(--font);text-transform:uppercase;letter-spacing:-.01em;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.pb-tabs button small{font-weight:600;text-transform:none;letter-spacing:0;margin-left:6px;opacity:.7}
+.pb-tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+.pb-panel{display:grid;grid-template-columns:1.1fr 1fr;border-radius:32px;overflow:hidden;background:var(--bd);color:var(--cream);min-height:560px}
+.pb-panel[hidden]{display:none}
+.pb-panel img{width:100%;height:100%;object-fit:cover}
+.pb-text{display:flex;flex-direction:column;padding:clamp(28px,3.5vw,56px)}
+.pb-text h3{font-weight:800;font-size:clamp(2.4rem,4vw,4rem);line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.pb-text h3 em{display:block;font:italic 400 .8em/1 var(--serif);text-transform:none;letter-spacing:0}
+.pb-text .when{margin-top:18px;font-weight:700}
+.pb-text p{margin-top:12px;font-size:1.1rem;max-width:26em;opacity:.92}
+.pb-text .ol{margin-top:auto;padding-top:24px;max-width:26em}
+.pb-text .btn{margin-top:18px;align-self:flex-start;background:var(--cream);color:var(--ink)}
+.pb-panel.light{color:var(--ink)}.pb-panel.light .btn{background:var(--ink);color:var(--cream)}
+/* plan layout A: colour-block cards */
+.pa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.pa-card{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:var(--bd);color:var(--cream)}
+.pa-card img{aspect-ratio:1;width:100%;object-fit:cover}
+.pa-body{display:flex;flex-direction:column;flex:1;padding:22px 26px 26px}
+.pa-when{font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.pa-card h3{margin-top:6px;font-weight:800;font-size:clamp(1.7rem,2.3vw,2.3rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.pa-card p{margin-top:12px;font-size:1rem;line-height:1.5;opacity:.92}
+.pa-card .ol{margin-top:auto;padding-top:18px}
+.pa-card .btn{margin-top:16px;background:var(--cream);color:var(--ink)}
+.pa-card.light{color:var(--ink)}.pa-card.light .btn{background:var(--ink);color:var(--cream)}
+@media (max-width:900px){.pb-panel,.pa-grid{grid-template-columns:1fr}.pb-panel{min-height:0}}
+/* chef: one big portrait, the story, then him at work */
+.chef-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:stretch}
+.chef-text{display:flex;flex-direction:column;padding:clamp(8px,1vw,16px) 0}
+.chef-text .best{margin-top:auto}
+.chef-text .intro{font-size:clamp(1.05rem,1.25vw,1.25rem);line-height:1.55;max-width:30em}
+.chef-portrait{margin:0}
+.chef-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0%;border-radius:28px}
+.chef-name{margin-top:26px;font-weight:800;font-size:clamp(1.5rem,1.9vw,1.9rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.chef-role{margin-top:8px;color:var(--neem);font-weight:700}
+.chef .intro{margin-top:18px}
+.best{margin-top:26px}
+.best .k{display:block;margin:0 0 8px 4px;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neem)}
+.best ul{border:1.5px solid var(--ink);border-radius:16px;padding:6px 16px;background:var(--concrete)}
+.best li{padding:11px 0;font-weight:600}
+.best li+li{border-top:1px solid var(--line)}
+.blank{color:#8a8378;font-style:italic;font-weight:500}
+.at-work{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,18px);margin-top:clamp(36px,4vw,60px)}
+.at-work figure{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.at-work img{width:100%;height:100%;object-fit:cover}
+.at-work figcaption{position:absolute;left:12px;bottom:12px;background:var(--concrete);color:var(--ink);font-weight:700;font-size:.88rem;padding:6px 12px;border-radius:999px}
+@media (max-width:980px){.chef-in{grid-template-columns:1fr}.at-work{grid-template-columns:1fr 1fr}}
+
+/* bakes: the croissant on its napkin, set straight onto the page */
+.bakes-in{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(32px,5vw,80px)}
+.bakes .shot{mix-blend-mode:multiply;width:100%;height:auto;max-width:720px;justify-self:center}
+.bakes .intro{margin-top:26px}
+.bakes .actions{margin-top:30px}
+
+/* the spot: the room in four photos */
+.spot{background:var(--concrete-2)}
+.spot-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:repeat(2,clamp(220px,24vw,360px));gap:clamp(12px,1.4vw,20px)}
+.spot-grid figure{position:relative;margin:0;overflow:hidden;border-radius:4px;background:#cfc8bc}
+.spot-grid img{width:100%;height:100%;object-fit:cover}
+.spot-grid figcaption{position:absolute;left:14px;bottom:14px;background:var(--concrete);color:var(--ink);font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px}
+.s1{grid-row:span 2}
+.s4{grid-column:span 2}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-weight:700}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neem)}
+
+/* visit */
+.visit-in{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:stretch}
+.address{margin-top:28px;max-width:24em;font:700 clamp(1.25rem,1.6vw,1.5rem)/1.4 var(--font);font-style:normal;letter-spacing:-.01em}
+.inside{margin-top:8px;color:var(--ink-2)}
+.facts-list{margin-top:28px;border-top:1px solid var(--ink)}
+.facts-list div{display:grid;grid-template-columns:7rem 1fr;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts-list dt{font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--neem);padding-top:3px}
+.facts-list dd{font-weight:600}
+.visit .actions{margin-top:28px}
+.map{min-height:440px;border-radius:4px;overflow:hidden;border:1px solid var(--ink)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(1) contrast(1.05)}
+
+/* closing band */
+.foot{background:var(--neem);color:var(--cream);padding:clamp(64px,8vw,112px) 0 28px}
+.foot .big{color:var(--cream);font-size:clamp(2.8rem,6.4vw,6.5rem)}
+.foot .big em{color:#CFE3C9}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:clamp(40px,5vw,72px);padding-top:22px;border-top:1px solid rgba(255,246,234,.4);font-size:.95rem}
+.foot-row nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot-row a{text-decoration:none;font-weight:600}
+.foot-row a:hover{text-decoration:underline}
+.deva{font:600 1.05rem var(--font);font-family:"Mukta",var(--font)}
+.foot .btn-main{background:var(--cream);color:var(--neem)}
+.foot .btn-main:hover{background:var(--ink);color:var(--cream)}
+
+@media (max-width:980px){
+  .nav nav{display:none}
+  .plans{grid-template-columns:1fr;gap:56px}
+  .courses{columns:1}
+  .bakes-in,.visit-in{grid-template-columns:1fr}
+  .spot-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .spot-grid figure{min-height:260px}
+  .s1{grid-row:auto;grid-column:span 2;min-height:380px}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .hero-in{height:auto;padding:24px 0 40px}
+  .hero-h{position:relative;left:auto;top:auto;padding:0 16px;font-size:21vw;white-space:normal;line-height:.84}
+  .hero-h em{font-size:.62em;margin-top:.1em}
+  .table{position:relative;left:auto;top:auto;width:100vw;margin:2vw 0 0}
+  .hero-side{position:relative;left:auto;top:auto;padding:0 16px;max-width:none}
+  .big{font-size:11.5vw}
+  .spot-grid{grid-template-columns:1fr}
+  .s1,.s4{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="word" href="#top" aria-label="Abion Bakers and Cafe, home">abion</a>
+    <nav aria-label="Sections"><a href="#plan">What's the plan</a><a href="#menu">Menu</a><a href="#chef">The chef</a><a href="#bakes">Bakes</a><a href="#spot">The spot</a><a href="#visit">Visit</a></nav>
+    <a class="btn btn-main btn-sm" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-in">
+    <h1 class="hero-h"><span class="sr">Abion Bakers &amp; Cafe: </span><span class="h-a">Good things</span><em>come <i>slow.</i></em></h1>
+    <div class="table" role="img" aria-label="A latte, a croissant on a linen napkin, a slice of chocolate cake and a plate of omelette with toasted sourdough, seen from above">
+      <img src="img/table.jpg" width="1680" height="1428" alt="" fetchpriority="high">
+      <img class="front" src="img/table-cup.png" width="492" height="480" alt="">
+    </div>
+    <div class="hero-side">
+      <p class="intro">Cafe &amp; bakery under the trees on Nere Road, Nashik.</p>
+      <div class="actions"><a class="btn btn-main" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a><a class="btn btn-alt" href="#menu">See the menu</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="lk"><h2 class="big">What's the <em><i>plan?</i></em></h2></div>
+      <div><p class="intro">Pick one. We'll tell you what to order, when to come and where to sit.</p><p class="mock">Avocado toast and the burger aren't on the menu card we have. Send their prices. Is the bao price for one or for the board of three?</p></div>
+    </div>
+    <div class="pv pv-b">
+      <div class="pb-tabs" role="tablist" aria-label="Pick a plan">
+        <button role="tab" id="tab-work" aria-controls="pan-work" aria-selected="true">Work mode<small>before noon</small></button>
+        <button role="tab" id="tab-hang" aria-controls="pan-hang" aria-selected="false">Hangout<small>weekends</small></button>
+        <button role="tab" id="tab-date" aria-controls="pan-date" aria-selected="false">Date night<small>after sunset</small></button>
+      </div>
+      <div class="pb-panel light" role="tabpanel" id="pan-work" aria-labelledby="tab-work" style="--bd:#E3A93B"><img src="img/plan-work.jpg" alt="Avocado toast with tomato and olives on a wooden board, with a latte" loading="lazy"><div class="pb-text"><h3>Work <em>mode</em></h3><p class="when">Before noon · Wi-Fi and sockets</p><p>Mornings are quiet. Avocado toast, a latte and a socket to plug in. Stay as long as the work takes.</p><div class="ol"><span class="k2">What to order</span><ul><li>Avocado Toast<b>ask us</b></li><li>Café Latte<b>₹180</b></li></ul></div></div></div>
+      <div class="pb-panel" role="tabpanel" id="pan-hang" aria-labelledby="tab-hang" style="--bd:#1F5E63" hidden><img src="img/plan-hangout.jpg" alt="A burger with nachos and a peach iced tea on a wooden board" loading="lazy"><div class="pb-text"><h3>Hang <em>out</em></h3><p class="when">Weekend afternoons · Garden tables</p><p>Push two tables together and get a burger each, nachos on the side and a peach iced tea. Nobody's checking the time.</p><div class="ol"><span class="k2">What to order</span><ul><li>Burger with nachos<b>ask us</b></li><li>Peach Iced Tea<b>₹150</b></li></ul></div></div></div>
+      <div class="pb-panel" role="tabpanel" id="pan-date" aria-labelledby="tab-date" style="--bd:#B8402B" hidden><img src="img/plan-date.jpg" alt="Three paneer bao on a long wooden board, with a café mocha" loading="lazy"><div class="pb-text"><h3>Date <em>night</em></h3><p class="when"><span class="sunset">After sunset, till 10 PM</span></p><p>Copper lamps come on, the garden goes dark outside. Share a board of bao and a mocha. Book so the table's waiting.</p><div class="ol"><span class="k2">What to order</span><ul><li>Paneer Chilli Bao<b>₹310</b></li><li>Café Mocha<b>₹210</b></li></ul></div><a class="btn" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a></div></div>
+    </div>
+    <div class="pv pv-a"><div class="pa-grid">
+      <article class="pa-card light" style="--bd:#E3A93B"><img src="img/plan-work.jpg" alt="Avocado toast with tomato and olives on a wooden board, with a latte" loading="lazy"><div class="pa-body"><span class="pa-when">Before noon · Wi-Fi and sockets</span><h3>Work mode</h3><p>Mornings are quiet. Avocado toast, a latte and a socket to plug in. Stay as long as the work takes.</p><div class="ol"><span class="k2">What to order</span><ul><li>Avocado Toast<b>ask us</b></li><li>Café Latte<b>₹180</b></li></ul></div></div></article>
+      <article class="pa-card" style="--bd:#1F5E63"><img src="img/plan-hangout.jpg" alt="A burger with nachos and a peach iced tea on a wooden board" loading="lazy"><div class="pa-body"><span class="pa-when">Weekend afternoons · Garden tables</span><h3>Hangout</h3><p>Push two tables together and get a burger each, nachos on the side and a peach iced tea. Nobody's checking the time.</p><div class="ol"><span class="k2">What to order</span><ul><li>Burger with nachos<b>ask us</b></li><li>Peach Iced Tea<b>₹150</b></li></ul></div></div></article>
+      <article class="pa-card" style="--bd:#B8402B"><img src="img/plan-date.jpg" alt="Three paneer bao on a long wooden board, with a café mocha" loading="lazy"><div class="pa-body"><span class="pa-when"><span class="sunset">After sunset, till 10 PM</span></span><h3>Date night</h3><p>Copper lamps come on, the garden goes dark outside. Share a board of bao and a mocha. Book so the table's waiting.</p><div class="ol"><span class="k2">What to order</span><ul><li>Paneer Chilli Bao<b>₹310</b></li><li>Café Mocha<b>₹210</b></li></ul></div><a class="btn" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a></div></article>
+    </div></div>
+    <div class="plans pv pv-old">
+      <article class="plan" style="--bd:#E3A93B">
+        <div class="ph"><img src="img/plan-work.jpg" alt="Avocado toast with tomato and olives on a wooden board, with a latte" loading="lazy"></div>
+        <h3>Work mode</h3>
+        <p class="meta"><span>Before noon, Wi-Fi and sockets</span></p>
+        <p class="say">Mornings are quiet. Avocado toast, a latte, Wi-Fi and a socket to plug in. Stay as long as the work takes.</p>
+        <div class="order"><span class="k">What to order</span><ul><li>Avocado Toast<b>ask us</b></li><li>Café Latte<b>₹180</b></li></ul></div>
+      </article>
+      <article class="plan" style="--bd:#1F5E63">
+        <div class="ph"><img src="img/plan-hangout.jpg" alt="A burger with nachos on a round wooden board" loading="lazy"></div>
+        <h3>Hangout</h3>
+        <p class="meta"><span>Weekend afternoons, garden tables</span></p>
+        <p class="say">Push two tables together and get a burger each, nachos on the side and a peach iced tea. Nobody's checking the time.</p>
+        <div class="order"><span class="k">What to order</span><ul><li>Burger with nachos<b>ask us</b></li><li>Peach Iced Tea<b>₹150</b></li></ul></div>
+      </article>
+      <article class="plan" style="--bd:#B8402B">
+        <div class="ph"><img src="img/plan-date.jpg" alt="Three paneer bao on a long wooden board" loading="lazy"></div>
+        <h3>Date night</h3>
+        <p class="meta"><span class="sunset">After sunset, till 10 PM</span></p>
+        <p class="say">Copper lamps come on, the garden goes dark outside. Share a board of bao and a mocha. Book so the table's waiting.</p>
+        <div class="order"><span class="k">What to order</span><ul><li>Paneer Chilli Bao<b>₹310</b></li><li>Café Mocha<b>₹210</b></li></ul></div>
+        <div class="actions"><a class="btn btn-main btn-sm" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="lk"><h2 class="big">The <em><i>menu.</i></em></h2></div>
+      <div>
+        <div class="filters" role="group" aria-label="Filter the menu" id="filters"></div>
+        <div class="legend"><span><i class="mk veg" aria-hidden="true"></i>Veg</span><span><i class="mk nv" aria-hidden="true"></i>Non-veg</span><span>Prices in ₹</span></div>
+      </div>
+    </div>
+    <div class="courses" id="courses"></div>
+    <p class="mock">Items and prices are from the menu card photo. Margherita and Golden Delight prices were hidden, so they say "ask us".</p>
+  </div>
+</section>
+
+<section class="sec chef" id="chef">
+  <div class="wrap">
+    <div class="chef-in">
+      <figure class="chef-portrait"><img src="img/real/chef.jpg" alt="Chef Amey Purohit in his whites, tossing a pan as flames leap up in the kitchen" loading="lazy"></figure>
+      <div class="chef-text">
+        <h2 class="big">Meet <em>the <i>chef.</i></em></h2>
+        <p class="chef-name">Amey Purohit</p>
+        <p class="chef-role">Head chef</p>
+        <p class="intro">Amey runs the kitchen behind the red cottage. He likes a hot pan and a short wait: sauces made in the morning, bao steamed to order, and nothing on the pass that he would not eat himself.</p>
+        <div class="best"><span class="k">What he does best</span><ul><li>Paneer Chilli Bao</li><li>Pesto Mushroom Pizza</li><li>Teriyaki Chicken Bao</li></ul></div>
+        <p class="mock">Demo text. His role, the lines about him and the three dishes are placeholders; change them to the real ones.</p>
+      </div>
+    </div>
+    <div class="at-work">
+      <figure><img src="img/real/chef-plating.jpg" alt="Chef Amey Purohit plating a board of bao in the dining room" loading="lazy" style="object-position:50% 40%"><figcaption>Plating</figcaption></figure>
+      <figure><img src="img/real/chef-toss.jpg" alt="Vegetables flying up from a pan over the flame" loading="lazy"><figcaption>On the flame</figcaption></figure>
+      <figure><img src="img/real/chef-pour.jpg" alt="Sauce poured from a pan onto a plate of rice and greens" loading="lazy"><figcaption>The sauce</figcaption></figure>
+      <figure><img src="img/real/chef-plate.jpg" alt="Hands finishing a plate of grilled chicken with greens and dip" loading="lazy"><figcaption>The finish</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec bakes" id="bakes">
+  <div class="wrap bakes-in">
+    <div>
+      <div class="lk"><h2 class="big">Baked <em>right <i>here.</i></em></h2></div>
+      <p class="intro">Sourdough from our own oven, and the Christmas plum cake is back, baked here like every year since 2010. Grab a slice at the counter or take a whole one home.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://wa.me/917387004398?text=Hi%2C%20I%27d%20like%20to%20order%20a%20plum%20cake" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a class="btn btn-alt" href="tel:+917387004398">Call the bakery</a>
+      </div>
+      <p class="mock">The loaf and plum cake are AI shots for now; swap in real ones when you have them.</p>
+    </div>
+    <img class="shot" src="img/bakes.jpg" width="1400" height="747" alt="A round sourdough loaf with crumbs and flour, beside a whole Christmas plum cake with one slice cut out" loading="lazy" onerror="this.remove()">
+  </div>
+</section>
+
+<section class="sec spot" id="spot">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="lk"><h2 class="big">Under <em>the <i>trees.</i></em></h2></div>
+      <p class="intro">An open room under a high roof, copper lamps, red walls and round wooden tables. Neem and mango trees on every side.</p>
+    </div>
+    <div class="spot-grid">
+      <figure class="s1"><img src="img/photos/spot-red-cottage.jpg" alt="The red cottage of Abion with a painted lamp post and a bench, in dappled light" loading="lazy"><figcaption>The red cottage</figcaption></figure>
+      <figure class="s2"><img src="img/photos/spot-night.jpg" alt="The open-sided dining area lit up at night" loading="lazy" style="object-position:40% 60%"><figcaption>After dark</figcaption></figure>
+      <figure class="s3"><img src="img/photos/spot-room.jpg" alt="Wooden tables under the high roof and round pendant lamps" loading="lazy" style="object-position:50% 60%"><figcaption>The room</figcaption></figure>
+      <figure class="s4"><img src="img/photos/spot-walk-in.jpg" alt="The stone path through the garden to the red cottage" loading="lazy" style="object-position:50% 60%"><figcaption>The walk in</figcaption></figure>
+    </div>
+    <ul class="facts"><li>Open-air room</li><li>Garden seating</li><li>Dine in</li><li>Takeaway</li><li>Delivery</li></ul>
+  </div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="wrap visit-in">
+    <div>
+      <div class="lk"><h2 class="big">Find <em><i>us.</i></em></h2></div>
+      <address class="address">Nere Road, Kalpana Nagar, Krishi Nagar, Nashik 422005</address>
+      <p class="inside">Inside the Antarwan Corporate office compound · 2Q35+V4F</p>
+      <dl class="facts-list">
+        <div><dt>Open</dt><dd>Every day, till 10 PM</dd></div>
+        <div><dt>Call</dt><dd><a href="tel:+917387004398">+91 73870 04398</a></dd></div>
+        <div><dt>Google</dt><dd>4.3 from 21 reviews</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=20.0046985%2C73.7578038" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-alt" href="#" aria-disabled="true">Follow on Instagram</a>
+      </div>
+      <p class="mock">Confirm the opening time and the Instagram handle. The number is Chef Amey&rsquo;s; check he&rsquo;s happy for it to be public.</p>
+    </div>
+    <div class="map"><iframe title="Map showing Abion Bakers and Cafe on Nere Road, Nashik" src="https://maps.google.com/maps?q=20.0046985,73.7578038&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Good things <em>come <i>slow.</i></em></p>
+    <div class="actions" style="margin-top:36px"><a class="btn btn-main" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a></div>
+    <div class="foot-row">
+      <div><p class="deva" lang="mr">अबायों बेकर्स &amp; कैफे</p><p>Nere Road, Nashik. Baking since 2010.</p></div>
+      <nav aria-label="Footer"><a href="#plan">What's the plan</a><a href="#menu">Menu</a><a href="#chef">The chef</a><a href="#bakes">Bakes</a><a href="#spot">The spot</a><a href="#visit">Visit</a></nav>
+      <small>© 2026 Abion Bakers &amp; Cafe</small>
+    </div>
+  </div>
+</footer>
+
+<button class="note-toggle" type="button" id="note-toggle" aria-pressed="false">Hide mock notes</button>
+
+<script>
+// menu, from the cafe's menu card
+const MENU=[
+  {id:'pizza',name:'Pizza',note:'10-inch only',items:[
+    ['Pesto Mushroom','Mushrooms with basil pesto and mozzarella',400,'v'],['Pesto Chicken','Grilled chicken with basil pesto and mozzarella',450,'n'],
+    ['Tomato & Basil','Fresh tomatoes, basil and mozzarella',350,'v'],['Golden Delight','Sweet corn and mozzarella with melted cheese',null,'v'],
+    ['Margherita','Tomato, mozzarella and fresh basil',null,'v'],['Farmhouse','Garden vegetables and cheese',400,'v'],
+    ['Chicken Sausage','Chicken sausage and mozzarella',450,'n'],['Mexican Salami','Spiced salami with mozzarella',450,'n']]},
+  {id:'bao',name:'Bao & garlic bread',note:'',items:[
+    ['Teriyaki Chicken Bao','Soft steamed bun, teriyaki chicken, vegetables',310,'n'],['Paneer Chilli Bao','Soft steamed bun, chilli paneer, vegetables',310,'v'],
+    ['Teriyaki Paneer Bao','Soft steamed bun, teriyaki paneer, vegetables',310,'v'],['Chicken Chilli Bao','Spicy chicken and chilli',310,'n'],
+    ['Cheese Garlic Bread','Garlic butter bread with melted cheese',210,'v'],['Flatbreads','Freshly baked flatbread',310,'v']]},
+  {id:'sandwiches',name:'Sandwiches',note:'Make it a croissant +70, extra cheese +50',items:[
+    ['Greek Salad Sandwich','Fresh vegetables, feta and pesto',280,'v'],['Creamy Mushroom Sandwich','Creamy mushrooms with melted cheese',280,'v'],
+    ['SLT','Chicken salami, lettuce, tomato, house seasoning',280,'n'],['Tandoori Paneer Sandwich','Paneer, capsicum and onion in tandoori marinade',280,'v'],
+    ['Chicken Salad Sandwich','Grilled chicken, lettuce, creamy mayo',280,'n'],['Classic Veg Sandwich','Fresh vegetables, cheese, creamy spread',210,'v'],
+    ['Grilled Cheese Sandwich','Layers of melted cheese, golden crust',210,'v'],['Cheese & Tomato Sandwich','Cheese, tomato, cracked black pepper',210,'v'],
+    ['Lettuce & Tomato Sandwich','Crisp lettuce, ripe tomato',210,'v']]},
+  {id:'drinks',name:'Coffee & coolers',note:'',items:[
+    ['Cortado','Equal parts espresso and steamed milk',180,'v'],['Café Latte','Espresso with steamed milk',180,'v'],
+    ['Café Mocha','Espresso, chocolate and steamed milk',210,'v'],['Cold Coffee','Blended with milk and ice',180,'v'],
+    ['Lemon Iced Tea','Black tea with fresh lemon',150,'v'],['Peach Iced Tea','Iced tea with sweet peach',150,'v'],
+    ['Spicy Guava','Guava juice, spices, a hint of chilli',150,'v'],['Green Ocean','Mint and apple, cold',150,'v']]}
+];
+(function(){
+  const f=document.getElementById('filters'), list=document.getElementById('courses');
+  const opts=[{id:'all',name:'All'},...MENU.map(c=>({id:c.id,name:c.name}))];
+  f.innerHTML=opts.map((o,i)=>`<button class="filter" type="button" data-id="${o.id}" aria-pressed="${i===0}">${o.name}</button>`).join('');
+  const esc=s=>s.replace(/&/g,'&amp;');
+  function render(id){
+    list.innerHTML=MENU.filter(c=>id==='all'||c.id===id).map(c=>
+      `<div class="course"><h3>${esc(c.name)}${c.note?`<small>${c.note}</small>`:''}</h3>`+
+      c.items.map(([n,d,p,t])=>`<div class="dish"><i class="mk ${t==='v'?'veg':'nv'}"><span class="sr">${t==='v'?'Veg':'Non-veg'}</span></i><span class="n">${esc(n)}</span><span class="p${p?'':' ask'}">${p?'₹'+p:'ask us'}</span><span class="d">${d}</span></div>`).join('')+
+      `</div>`).join('');
+  }
+  f.addEventListener('click',e=>{const b=e.target.closest('.filter'); if(!b) return;
+    f.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b)); render(b.dataset.id);});
+  render('all');
+})();
+
+// sunset in Nashik today (NOAA approximation)
+(function(){
+  const lat=20.0047,lng=73.7578,d=new Date(),rad=Math.PI/180;
+  const day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5), g=2*Math.PI/365*(day-1);
+  const eqt=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const ha=Math.acos(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec))-Math.tan(lat*rad)*Math.tan(dec))/rad;
+  const ist=Math.round(720-4*(lng-ha)-eqt+330), hh=Math.floor(ist/60), mm=ist%60;
+  document.querySelectorAll('.sunset').forEach(e=>e.textContent=`After sunset (${hh-12}:${String(mm).padStart(2,'0')} today), till 10 PM`);
+})();
+
+document.getElementById('note-toggle').addEventListener('click',e=>{
+  const hidden=document.body.classList.toggle('hide-notes');
+  e.currentTarget.setAttribute('aria-pressed',hidden);
+  e.currentTarget.textContent=hidden?'Show mock notes':'Hide mock notes';
+});
+</script>
+<!-- lab only: accent colour switcher, ?c=navy etc. Remove before launch. -->
+<div id="swatch" style="position:fixed;left:16px;bottom:16px;z-index:99;display:flex;gap:6px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.12)"></div>
+<script>
+(function(){
+ const C={neem:['#2E5A39','#24482D','Neem green'],navy:['#1F3A5F','#172C48','Stamp navy'],terracotta:['#A63D26','#86301E','Terracotta'],teal:['#1F5E63','#17484C','Deep teal'],aubergine:['#4A2A44','#3A2035','Aubergine'],espresso:['#4A2F22','#3A241A','Espresso'],olive:['#55602A','#434C20','Olive'],ink:['#1E2430','#151A23','Ink']};
+ const box=document.getElementById('swatch');
+ function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
+ Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.dataset.k=k;b.title=v[2];b.setAttribute('aria-label',v[2]);b.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline-offset:1px;background:'+v[0];b.onclick=()=>set(k);box.appendChild(b)});
+ set(new URL(location).searchParams.get('c')||'neem');
+})();
+</script>
+<script>
+// lab only: plan layout switch, ?plan=b | a | old
+(function(){
+ const u=new URL(location);let k=u.searchParams.get('plan');if(k!=='a')k='b';document.documentElement.dataset.plan=k;
+ const tabs=[...document.querySelectorAll('.pb-tabs [role=tab]')];
+ tabs.forEach((t,i)=>{t.onclick=()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+  t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()}}});
+ const box=document.getElementById('swatch');
+ ['b','a'].forEach(p=>{const b=document.createElement('button');b.textContent='Plan '+p.toUpperCase();b.style.cssText='border:0;border-radius:999px;padding:0 10px;font:700 .75rem var(--font);cursor:pointer;background:'+(p===k?'#161616;color:#fff':'#eee');b.onclick=()=>{u.searchParams.set('plan',p);location=u};box.appendChild(b)});
+})();
+</script>
+</body>
+</html>
