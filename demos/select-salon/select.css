@@ -16,6 +16,7 @@
   --on-dark-soft: oklch(0.83 0.03 70);
   --line-dark: oklch(0.42 0.03 30);
   --red: oklch(0.458 0.175 26);          /* measured from the hero hair */
+  --red-on-dark: oklch(0.64 0.165 26);   /* same red, lifted so it reads on the dark sections */
   --ink-hover: oklch(0.34 0.035 55);
   --display: "Newsreader", Georgia, serif;
   --body: "Poppins", system-ui, sans-serif;
@@ -26,7 +27,7 @@
 }
 
 /* Headings: Newsreader (the user's pick from the GT Sectra stand-ins), sharp at display sizes */
-:root { --w-word: 800; --w-bold: 700; --w-semi: 600; }
+:root { --w-word: 600; --w-bold: 400; --w-semi: 500; }
 h1, h2, h3, .word, .h-lg, .h-md, .h-sm-lg, .h-sm, .stats dd { font-optical-sizing: auto; }
 
 a, button, select, input, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -40,12 +41,14 @@ body { background: var(--bg); color: var(--fg); font: 400 1rem/1.625 var(--body)
 .h-md { font: var(--w-bold) clamp(1.875rem, 2.5vw, 2.25rem)/1.22 var(--display); letter-spacing: -0.014em; }
 .h-sm-lg { font: var(--w-semi) 1.75rem/1.2 var(--display); letter-spacing: -0.009em; }
 .h-sm { font: var(--w-semi) 1.375rem/1.27 var(--display); }
+:is(.h-lg, .h-md) em, .akshay-name em { font: 600 .86em/1 var(--body); font-style: normal; letter-spacing: -0.02em; color: var(--red); }
+.weddings .h-lg em { color: var(--red-on-dark); }
 .body-lg { font-size: 1rem; line-height: 1.625; }
 .small { font-size: .875rem; line-height: 1.57; }
 .soft { color: var(--fg-soft); }
 .on-dark-soft { color: var(--on-dark-soft); }
-.label { font: 500 .8125rem/1.25 var(--body); letter-spacing: .13em; text-transform: uppercase; }
-.eyebrow { font: 500 .8125rem/1.25 var(--body); letter-spacing: .13em; text-transform: uppercase; color: var(--red); }
+.label { font: 500 .8125rem/1.25 var(--body); letter-spacing: .01em; }
+.eyebrow { font: 500 .875rem/1.25 var(--body); color: var(--red); }
 .mono { font: 400 .8125rem/1.55 var(--mono); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
 a { color: inherit; }
 
@@ -59,9 +62,8 @@ a { color: inherit; }
   padding: 0 1.5rem;
   border: 0;
   border-radius: 2px;
-  font: 600 .8125rem/1 var(--body);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font: 500 .9375rem/1 var(--body);
+  letter-spacing: .01em;
   text-decoration: none;
   color: var(--on-dark);
   background: var(--fg);
@@ -70,7 +72,7 @@ a { color: inherit; }
 }
 .btn:hover { background: var(--ink-hover); text-decoration: none; }
 .btn:active { transform: translateY(1px); }
-.btn--sm { min-block-size: 40px; padding: 0 1.4rem; }
+.btn--sm { min-block-size: 40px; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; }
 .btn--light { color: var(--fg); background: var(--on-dark); }
 .btn--light:hover { background: var(--taupe); }
 .btn .ico { inline-size: 1.15rem; block-size: 1.15rem; transition: transform 150ms ease-out; }
@@ -78,6 +80,7 @@ a { color: inherit; }
 .ico { display: inline-block; flex: none; inline-size: 1.1em; block-size: 1.1em; }
 .star { color: var(--red); }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+:is(.akshay, .weddings) :focus-visible { outline-color: var(--on-dark); }
 .text-link { display: inline-flex; align-items: center; gap: .5rem; padding-block: .5rem; font-weight: 600; text-decoration: none; transition: color 150ms ease-out; }
 .text-link:hover { color: var(--fg-soft); }
 .text-link .ico { inline-size: 1.1rem; block-size: 1.1rem; transition: transform 150ms ease-out; }
@@ -85,6 +88,10 @@ a { color: inherit; }
 
 /* Photos */
 .slot img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .room-photo img, .wed-photo img { transition: transform 320ms var(--ease); }
+  .room-photo:hover img, .wed-photo:hover img { transform: scale(1.03); }
+}
 
 /* Navigation: floats over the hero photo, turns taupe once the hero has passed */
 .top {
@@ -100,11 +107,16 @@ a { color: inherit; }
 .home { display: block; inline-size: fit-content; color: var(--fg); }
 .home .logo { inline-size: clamp(120px, 11vw, 150px); }
 .top-links { display: flex; gap: 2rem; }
+.top-links a { font-weight: 600; color: var(--fg); }   /* same as the footer links */
 .top-links a, .foot-links a { text-decoration: none; transition: color 150ms ease-out; }
 .top-links a:hover, .foot-links a:hover { color: var(--red); }
 .top-end { display: flex; align-items: center; justify-content: end; gap: 1rem; }
-.rating-link { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
-.rating-link:hover span { text-decoration: underline; }
+.rating-link, .icon-link { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-block-size: 44px; font: 600 .8125rem/1 var(--body); letter-spacing: .01em; color: var(--fg); text-decoration: none; transition: color 150ms ease-out; }
+.icon-link { min-inline-size: 44px; }
+.rating-link .ico, .icon-link .ico { inline-size: 1.25rem; block-size: 1.25rem; }
+.rating-link:hover, .icon-link:hover { color: var(--red); }
+.top-end { gap: .5rem; }
+.top-end .btn { margin-inline-start: .5rem; }
 
 /* 1 · Hero: the photo's backdrop is the page, one huge word in the hair's red */
 .hero {
@@ -128,8 +140,8 @@ a { color: inherit; }
   --s: max(100cqw / 2688, 100cqh / 1512);
   --hair: calc((100cqw - 2688 * var(--s)) * .3 + 1540 * var(--s));
   --left: calc(max(0px, (100cqw - 1280px) / 2) + 48px);
-  font: var(--w-word) max(4.5rem, min(clamp(6rem, 13vw, 15rem), (var(--hair) - var(--left) - 64px) / 3.3))/.86 var(--display);
-  letter-spacing: -0.035em;
+  font: var(--w-word) max(4.5rem, min(clamp(6rem, 13vw, 15rem), (var(--hair) - var(--left) - 64px) / 3.9))/.95 var(--body);
+  letter-spacing: -0.045em;
   color: var(--red);
 }
 .word-rotor { display: inline-block; will-change: transform, opacity; }
@@ -161,7 +173,7 @@ a { color: inherit; }
 .credit { margin-block-start: 16px; text-align: end; }
 
 /* ---------- Hair by Akshay: black with a faint grain, words in cream and tan ---------- */
-.akshay { position: relative; isolation: isolate; padding-block: 128px; background: oklch(0.13 0.006 40); color: var(--on-dark); --em: oklch(0.78 0.045 75); }
+.akshay { position: relative; isolation: isolate; padding-block: 128px; background: oklch(0.13 0.006 40); color: var(--on-dark); --em: var(--red-on-dark); }
 .akshay::after {
   content: "";
   position: absolute;
@@ -174,9 +186,9 @@ a { color: inherit; }
 }
 .akshay-box { display: flex; flex-direction: column; gap: 28px; max-inline-size: 820px; }
 .akshay-head { display: flex; flex-direction: column; gap: 20px; }
-.akshay-role { letter-spacing: .26em; color: var(--em); }
+.akshay-role { font-size: 1rem; font-variant-caps: all-small-caps; letter-spacing: .16em; color: var(--em); }
 .akshay-name { font: 400 clamp(2.75rem, 4.6vw, 4.25rem)/1.12 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
-.akshay-name em { font-style: italic; color: var(--em); }
+.akshay-name em { color: var(--em); }
 .akshay-line { max-inline-size: 38rem; font-size: 1.0625rem; line-height: 1.65; color: var(--on-dark-soft); }
 
 .studio-photo { aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 2px; }
@@ -191,9 +203,8 @@ a { color: inherit; }
   padding: 0 16px;
   border: 1px solid oklch(0.22 0.025 70 / .18);
   border-radius: 2px;
-  font: 600 .8125rem/1 var(--body);
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font: 500 .875rem/1 var(--body);
+  letter-spacing: .01em;
   color: var(--fg);
   background: var(--bg);
   transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
@@ -211,7 +222,7 @@ a { color: inherit; }
 .levels td { padding-inline-start: 1rem; text-align: end; white-space: nowrap; font-family: var(--mono); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .svc-lists { grid-column: 6 / 13; }
 .svc-group + .svc-group { margin-block-start: 28px; }
-.svc-group h3 { padding-block-end: 10px; font: 500 .8125rem/1.25 var(--body); letter-spacing: .13em; text-transform: uppercase; color: var(--fg-soft); }
+.svc-group h3 { padding-block-end: 10px; font: italic 400 1.25rem/1.3 var(--display); color: var(--fg-soft); }
 .svc-group ul { list-style: none; padding: 0; border-block-end: 1px solid var(--line); }
 .svc-group li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 16px; border-block-start: 1px solid var(--line); }
 .svc-name { font-size: 1.125rem; font-weight: 500; line-height: 1.45; }
@@ -221,9 +232,7 @@ a { color: inherit; }
   padding: 6px 0;
   border: 0;
   background: none;
-  font: 600 .8125rem/1 var(--body);
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font: 500 .875rem/1 var(--body);
   color: var(--fg);
   cursor: pointer;
   text-decoration: underline;
@@ -239,7 +248,8 @@ a { color: inherit; }
 .wed-photo {
   grid-column: 1 / 6;
   inline-size: 100%;
-  max-inline-size: 448px;
+  max-inline-size: 460px;
+  margin: 0;
   aspect-ratio: 3 / 4;
   border-radius: 2px;
   --slot: radial-gradient(80% 60% at 40% 35%, oklch(0.62 0.05 60), oklch(0.38 0.035 58) 70%, oklch(0.28 0.025 60));
@@ -250,14 +260,16 @@ a { color: inherit; }
   inset: 0;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: soft-light;
-  opacity: .6;
+  opacity: .22;
+  pointer-events: none;
 }
 .weddings-copy { grid-column: 6 / 13; display: flex; flex-direction: column; gap: 32px; }
 .weddings-lede { display: flex; flex-direction: column; gap: 16px; }
 .weddings-lede .body-lg { max-inline-size: 36rem; }
-.steps { list-style: none; padding: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-block-start: 1px solid var(--line-dark); }
+.steps { counter-reset: step; list-style: none; padding: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-block-start: 1px solid var(--line-dark); }
 .steps li { display: flex; flex-direction: column; gap: 8px; }
 .steps h3 { font: 500 1rem/1.5 var(--body); }
+.steps h3::before { counter-increment: step; content: "0" counter(step); display: block; margin-block-end: 6px; font: 400 .8125rem/1 var(--mono); color: var(--red-on-dark); }
 .steps p { font-size: .875rem; line-height: 1.57; }
 
 /* 5 · Visit and request */
@@ -275,7 +287,7 @@ a { color: inherit; }
   padding-block: 22px;
   list-style: none;
   cursor: pointer;
-  font: 500 1.375rem/1.3 var(--display);
+  font: 400 1.375rem/1.3 var(--display);
   transition: color 160ms var(--ease);
 }
 .faq-list summary::-webkit-details-marker { display: none; }
@@ -326,7 +338,7 @@ a { color: inherit; }
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 2px;
-  font: 400 .9375rem/1.4 var(--body);
+  font: 400 1rem/1.4 var(--body);
   color: var(--fg);
   background: var(--card);
 }
@@ -370,15 +382,81 @@ a { color: inherit; }
 /* Narrow screens: stack the columns (phone layouts come later) */
 @media (max-width: 960px) {
   .wrap { padding-inline: 24px; }
-  .top-links, .rating-link { display: none; }
+  .top-links { display: none; }
+  .rating-link { min-inline-size: 44px; }
+  .rating-link span { display: none; }
   .top-row { grid-template-columns: 1fr auto; }
-  .studio-grid, .services-grid, .weddings-grid, .visit-grid, .faq-grid { grid-template-columns: 1fr; }
+  .studio-grid, .services-grid, .weddings-grid, .visit-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts dd { overflow-wrap: anywhere; }
   .faq-grid > h2, .faq-list { grid-column: 1; position: static; }
   .studio-rooms { grid-template-columns: 1fr; }
   .studio-copy, .studio-media, .card, .svc-lists, .wed-photo, .weddings-copy, .visit-copy, .request { grid-column: 1; }
   .word { inset-inline-start: 24px; }
   .card { position: static; }
   .steps, .request-form { grid-template-columns: 1fr; }
+
+  /* Hero: photo on top with her in frame, the word on the backdrop below */
+  .hero { display: flex; flex-direction: column; min-block-size: 0; container-type: normal; }
+  .hero-photo { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 5; max-block-size: 72svh; }
+  .hero-photo img { object-position: 76% 30%; }
+  .hero-inner { inline-size: 100%; min-block-size: 0; padding-block: 16px 14px; }
+  .word { position: static; font-size: clamp(3.75rem, 19vw, 7rem); line-height: 1; }
+  .ai-label { position: static; align-self: flex-start; margin: 0 24px 28px; }
+
+  /* Rooms: swipe sideways instead of a long stack */
+  .studio-rooms { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; padding-block-end: 4px; scrollbar-width: none; }
+  .studio-rooms::-webkit-scrollbar { display: none; }
+  .room { flex: 0 0 78%; scroll-snap-align: start; }
+
+  /* Service tabs: one swipeable row */
+  .services-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .services-head > * { min-inline-size: 0; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs [role=tab] { min-block-size: 44px; }
+
+  .wed-photo { max-inline-size: none; aspect-ratio: 4 / 5; }
+  .wed-photo img { object-position: 50% 25%; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+  html { scroll-padding-top: 72px; }
+  .top-row { block-size: 64px; }
+  .home .logo { inline-size: 112px; }
+  .hero { margin-block-start: -65px; }
+  .ai-label { margin-inline: 20px; }
+  .tabs { margin-inline: -20px; padding-inline: 20px; }
+  .studio-rooms { scroll-padding-inline: 20px; }
+
+  .studio, .services, .weddings, .faq, .visit { padding-block: 56px; }
+  .akshay { padding-block: 80px; }
+  .studio-grid, .services-grid, .weddings-grid, .visit-grid, .faq-grid { gap: 24px; }
+  .studio-rooms { margin-block-start: 24px; }
+  .h-lg { font-size: clamp(2.125rem, 9vw, 2.5rem); }
+  .akshay-name { font-size: clamp(2.25rem, 10vw, 2.75rem); }
+  .akshay-cta .btn, .weddings-copy .btn, .request-foot .btn { inline-size: 100%; }
+
+  .card-body { padding: 20px; }
+  .svc-group li { padding-block: 14px; }
+  .svc-name { font-size: 1rem; }
+  .svc-end { gap: 16px; }
+  .svc-pick { min-block-size: 44px; }
+
+  .steps { gap: 20px; }
+  .faq-list summary { padding-block: 18px; font-size: 1.1875rem; }
+  .request { padding: 20px; gap: 20px; }
+  .request-form { gap: 18px; }
+  .request-foot { padding-block-start: 0; }
+
+  .foot-row { flex-direction: column; align-items: flex-start; gap: 16px; padding-block: 32px; }
+  .foot-links { flex-wrap: wrap; gap: 0 1.5rem; }
+  .foot-links a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  /* Comfortable tap targets */
+  .btn--sm { min-block-size: 44px; }
+  .home { padding-block: 13px; }
+  .facts dd a { display: inline-block; padding-block: 12px; margin-block: -12px; }
 }
 
 /* Wireframe view keeps the layout; base.css swaps the tokens */

@@ -196,6 +196,9 @@
 
   // Request form: write the request into a WhatsApp message to the salon
   const bookForm = document.getElementById('book-form');
+  // No past dates in the day picker (local date, not UTC)
+  const dayInput = document.getElementById('f-day');
+  if (dayInput) { const t = new Date(); dayInput.min = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
   bookForm?.addEventListener('submit', e => {
     e.preventDefault();
     if (!picked.length) {
