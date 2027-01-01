@@ -164,14 +164,14 @@ a{color:inherit}
 .foot-stamp{position:absolute;right:0;top:-8px;width:clamp(120px,14vw,200px);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
 @media (max-width:700px){.foot-stamp{position:static;margin-bottom:24px;width:120px}}
 
-/* map version: ?bg=maps puts one light world map, drawn in the menu card's style, behind the whole page */
-html[data-bg=maps] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/maps/world.jpg) center/cover no-repeat;opacity:.24}
-html[data-bg=maps] .table img{mix-blend-mode:multiply;filter:url(#lift-concrete)}
-html[data-bg=maps] body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
+/* one light world map, drawn in the menu card's style, behind the whole page */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/maps/world.jpg) center/cover no-repeat;opacity:.24}
+.table img:not(.front){mix-blend-mode:multiply;filter:url(#lift-concrete)}
+body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
   --air:repeating-linear-gradient(-45deg,#8B3A2E 0 16px,transparent 16px 30px,#233C54 30px 46px,transparent 46px 60px);
   background:var(--air) left top/10px 100% no-repeat,var(--air) right top/10px 100% no-repeat}
-html[data-bg=maps] .spot{background:transparent}
-html[data-bg=maps] .nav{background:rgba(236,232,225,.82)}
+.spot{background:transparent}
+.nav{background:rgba(236,232,225,.82)}
 /* chef: one big portrait, the story, then him at work */
 .chef-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:stretch}
 .chef-text{display:flex;flex-direction:column;padding:clamp(8px,1vw,16px) 0}
@@ -412,15 +412,9 @@ document.getElementById('note-toggle').addEventListener('click',e=>{
 (function(){
  const C={neem:['#2E5A39','#24482D','Neem green'],navy:['#1F3A5F','#172C48','Stamp navy'],terracotta:['#A63D26','#86301E','Terracotta'],teal:['#1F5E63','#17484C','Deep teal'],aubergine:['#4A2A44','#3A2035','Aubergine'],espresso:['#4A2F22','#3A241A','Espresso'],olive:['#55602A','#434C20','Olive'],ink:['#1E2430','#151A23','Ink']};
  const box=document.getElementById('swatch');
- const U0=new URL(location);if(U0.searchParams.get('bg')==='maps')document.documentElement.dataset.bg='maps';
- function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);if(document.documentElement.dataset.bg==='maps')h.searchParams.set('bg','maps');else h.searchParams.delete('bg');l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
+ function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);h.searchParams.delete('bg');l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
  Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.dataset.k=k;b.title=v[2];b.setAttribute('aria-label',v[2]);b.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline-offset:1px;background:'+v[0];b.onclick=()=>set(k);box.appendChild(b)});
  set(new URL(location).searchParams.get('c')||'neem');
- const mb=document.createElement('button');mb.type='button';mb.textContent='Maps';mb.setAttribute('aria-pressed',document.documentElement.dataset.bg==='maps');
- mb.style.cssText='border:0;border-radius:999px;padding:0 12px;margin-left:4px;font:700 .75rem var(--font);cursor:pointer';
- const paint=()=>{const on=document.documentElement.dataset.bg==='maps';mb.style.background=on?'#161616':'#eee';mb.style.color=on?'#fff':'#161616';mb.setAttribute('aria-pressed',on)};paint();
- mb.onclick=()=>{const on=document.documentElement.dataset.bg==='maps';if(on)delete document.documentElement.dataset.bg;else document.documentElement.dataset.bg='maps';const u=new URL(location);on?u.searchParams.delete('bg'):u.searchParams.set('bg','maps');history.replaceState(null,'',u);paint();set(u.searchParams.get('c')||'neem')};
- box.appendChild(mb);
 })();
 </script>
 </body>
