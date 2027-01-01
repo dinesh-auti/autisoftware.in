@@ -470,30 +470,6 @@ const MENU=[
 })();
 
 
-// lab: plan card colour picker (?cards=hex,hex,hex)
-(function(){
- const cards=[...document.querySelectorAll('.pa-card')]; if(!cards.length) return;
- const P=[['#EDC169','#E3A93B','#F3D594','#F8E6BF'],['#4F8A8D','#1F5E63','#86B3B3','#B9D5D2'],['#D0705A','#B8402B','#E59F8B','#F2C7B9']];
- const names=['Work mode','Hangout','Date night'];
- const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
- const apply=(i,h)=>{cards[i].style.setProperty('--bd',h);cards[i].classList.toggle('light',lum(h)>.28);ins[i].value=h;sw[i].forEach(b=>b.style.outline=b.dataset.h.toLowerCase()===h.toLowerCase()?'2px solid #161616':'none');const u=new URL(location);u.searchParams.set('cards',ins.map(x=>x.value.slice(1)).join(','));history.replaceState(null,'',u)};
- const box=document.createElement('div');
- box.style.cssText='position:fixed;right:16px;bottom:64px;z-index:99;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:14px 16px;font:600 .8rem var(--font);color:#161616;display:none;min-width:250px';
- box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:.85rem">Card colours</b><button type="button" data-reset style="border:0;background:#eee;border-radius:999px;padding:3px 10px;font:700 .72rem var(--font);cursor:pointer">Reset</button></div>';
- const ins=[],sw=[];
- cards.forEach((c,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:6px;margin-top:8px';
-  row.innerHTML='<span style="width:78px">'+names[i]+'</span>';
-  sw[i]=P[i].map(h=>{const b=document.createElement('button');b.type='button';b.dataset.h=h;b.title=h;b.style.cssText='width:24px;height:24px;border-radius:50%;border:2px solid #fff;outline-offset:1px;cursor:pointer;background:'+h;b.onclick=()=>apply(i,h);row.appendChild(b);return b});
-  const inp=document.createElement('input');inp.type='color';inp.title='Pick any colour';inp.style.cssText='width:30px;height:26px;border:0;padding:0;background:none;cursor:pointer;margin-left:4px';inp.oninput=()=>apply(i,inp.value);row.appendChild(inp);ins[i]=inp;box.appendChild(row)});
- box.querySelector('[data-reset]').onclick=()=>cards.forEach((c,i)=>apply(i,P[i][0]));
- document.body.appendChild(box);
- const t=document.createElement('button');t.type='button';t.textContent='Card colours';
- t.style.cssText='border:0;border-radius:999px;padding:0 12px;margin-left:4px;font:700 .75rem var(--font);cursor:pointer;background:#eee;color:#161616';
- t.onclick=()=>{const on=box.style.display==='none';box.style.display=on?'block':'none';t.style.background=on?'#161616':'#eee';t.style.color=on?'#fff':'#161616'};
- addEventListener('load',()=>document.getElementById('swatch').appendChild(t));
- const q=(new URL(location).searchParams.get('cards')||'').split(',');
- cards.forEach((c,i)=>apply(i,/^[0-9a-f]{6}$/i.test(q[i]||'')?'#'+q[i]:P[i][0]));
-})();
 document.getElementById('note-toggle').addEventListener('click',e=>{
   const hidden=document.body.classList.toggle('hide-notes');
   e.currentTarget.setAttribute('aria-pressed',hidden);
