@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experiences &amp; workshops · Abion Bakers &amp; Cafe, Nashik</title>
 <meta name="description" content="Sourdough, Christmas cake mixing, pizza nights and kids’ baking at Abion Bakers &amp; Cafe, Nashik.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,7 +130,11 @@ a{color:inherit}
 .dish .d{grid-column:2/4;font-size:.95rem;color:#CFE3C9}
 .mk{width:13px;height:13px;border:1.5px solid;border-radius:2px;display:grid;place-items:center;transform:translateY(1px)}
 .mk::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-.mk.veg{color:#7FD08A}.mk.nv{color:#F08A6E}
+.mk.veg{color:#7FD08A}.mk.nv{color:#F08A6E}.mk.egg{color:#F2C94C}
+.mk.nv::after{width:0;height:0;border-radius:0;background:none;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid currentColor}
+.only-sp .sp{display:none!important}
+.mks{display:inline-flex;gap:4px;min-width:13px}
+.dish .sp{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--cream);color:var(--neem);font:800 .62rem/1.6 var(--font);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
 .menu .mock{background:#EEF2FF}
 
 
@@ -155,11 +159,18 @@ a{color:inherit}
 
 /* logo stamp: stuck on the nav bar, and big in the footer */
 .word{display:inline-flex;align-items:center;gap:12px}
-.word .stamp{width:58px;height:58px;margin:-6px 0 -22px;transform:rotate(-6deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));transition:transform .2s}
-.word:hover .stamp{transform:rotate(0)}
+.word .stamp{width:58px;height:58px;margin:-6px 0 -22px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
 .foot .wrap{position:relative}
-.foot-stamp{position:absolute;right:0;top:-8px;width:clamp(120px,14vw,200px);height:auto;transform:rotate(7deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.foot-stamp{position:absolute;right:0;top:-8px;width:clamp(120px,14vw,200px);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
 @media (max-width:700px){.foot-stamp{position:static;margin-bottom:24px;width:120px}}
+
+/* map version: ?bg=maps puts one light world map, drawn in the menu card's style, behind the whole page */
+html[data-bg=maps] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/maps/world.jpg) center/cover no-repeat;opacity:.24}
+html[data-bg=maps] .table img{mix-blend-mode:multiply;filter:url(#lift-concrete)}
+html[data-bg=maps] body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
+  --air:repeating-linear-gradient(-45deg,#8B3A2E 0 16px,transparent 16px 30px,#233C54 30px 46px,transparent 46px 60px);
+  background:var(--air) left top/10px 100% no-repeat,var(--air) right top/10px 100% no-repeat}
+html[data-bg=maps] .nav{background:rgba(236,232,225,.82)}
 /* chef: one big portrait, the story, then him at work */
 .chef-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:stretch}
 .chef-text{display:flex;flex-direction:column;padding:clamp(8px,1vw,16px) 0}
@@ -171,6 +182,13 @@ a{color:inherit}
 .chef-role{margin-top:8px;color:var(--neem);font-weight:700}
 .chef .intro{margin-top:18px}
 .best{margin-top:26px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px;padding:0;list-style:none;counter-reset:p}
+.path li{position:relative;padding:18px 10px 0 0;border-top:2px solid var(--ink);font-size:.9rem;line-height:1.3}
+.path li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--concrete);border:2px solid var(--ink)}
+.path li:last-child::before{background:var(--neem);border-color:var(--neem)}
+.path b{display:block;font-weight:800}
+.path span{display:block;margin-top:3px;color:var(--ink-2)}
+@media (max-width:700px){.path{grid-template-columns:1fr}.path li{border-top:0;border-left:2px solid var(--ink);padding:0 0 16px 20px}.path li::before{left:-7px;top:2px}}
 .best .k{display:block;margin:0 0 8px 4px;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neem)}
 .best ul{border:1.5px solid var(--ink);border-radius:16px;padding:6px 16px;background:var(--concrete)}
 .best li{padding:11px 0;font-weight:600}
@@ -326,9 +344,9 @@ a{color:inherit}
     <div class="ws-hero">
       <div>
         <h1 class="big">Experiences <em>&amp; <i>workshops.</i></em></h1>
-        <p class="intro">Small hands-on sessions in our kitchen and garden, run by Chef Amey and the bakers. Eight to twelve people, aprons on, and you take home what you make.</p>
+        <p class="intro">Small hands-on sessions in our kitchen and garden, run by Chef Ameya and the bakers. Eight to twelve people, aprons on, and you take home what you make.</p>
       </div>
-      <img src="img/real/chef-plating.jpg" alt="Chef Amey Purohit plating a board of bao in the dining room" style="object-position:50% 12%">
+      <img src="img/real/chef-plating.jpg" alt="Chef Ameya Purohit plating a board of bao in the dining room" style="object-position:50% 12%">
     </div>
     <div class="ws-grid">
       <article class="ws light" style="--bd:#E3A93B">
@@ -365,7 +383,7 @@ a{color:inherit}
       <img src="img/photos/spot-night.jpg" alt="The open-sided dining area lit up at night" loading="lazy">
       <div>
         <h2 id="private-h" class="big">Make it <em><i>yours.</i></em></h2>
-        <p class="intro" style="margin-top:20px">Birthdays, small team lunches, a proposal under the copper lamps. Tell us the day and how many, and we'll set the garden up and plan a menu with Chef Amey.</p>
+        <p class="intro" style="margin-top:20px">Birthdays, small team lunches, a proposal under the copper lamps. Tell us the day and how many, and we'll set the garden up and plan a menu with Chef Ameya.</p>
         <div class="actions">
           <a class="btn btn-main" href="https://wa.me/917387004398?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20private%20event%20at%20Abion" target="_blank" rel="noopener">Plan it on WhatsApp</a>
           <a class="btn btn-alt" href="tel:+917387004398">Call us</a>
@@ -403,9 +421,15 @@ document.getElementById('note-toggle').addEventListener('click',e=>{
 (function(){
  const C={neem:['#2E5A39','#24482D','Neem green'],navy:['#1F3A5F','#172C48','Stamp navy'],terracotta:['#A63D26','#86301E','Terracotta'],teal:['#1F5E63','#17484C','Deep teal'],aubergine:['#4A2A44','#3A2035','Aubergine'],espresso:['#4A2F22','#3A241A','Espresso'],olive:['#55602A','#434C20','Olive'],ink:['#1E2430','#151A23','Ink']};
  const box=document.getElementById('swatch');
- function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
+ const U0=new URL(location);if(U0.searchParams.get('bg')==='maps')document.documentElement.dataset.bg='maps';
+ function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);if(document.documentElement.dataset.bg==='maps')h.searchParams.set('bg','maps');else h.searchParams.delete('bg');l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
  Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.dataset.k=k;b.title=v[2];b.setAttribute('aria-label',v[2]);b.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline-offset:1px;background:'+v[0];b.onclick=()=>set(k);box.appendChild(b)});
  set(new URL(location).searchParams.get('c')||'neem');
+ const mb=document.createElement('button');mb.type='button';mb.textContent='Maps';mb.setAttribute('aria-pressed',document.documentElement.dataset.bg==='maps');
+ mb.style.cssText='border:0;border-radius:999px;padding:0 12px;margin-left:4px;font:700 .75rem var(--font);cursor:pointer';
+ const paint=()=>{const on=document.documentElement.dataset.bg==='maps';mb.style.background=on?'#161616':'#eee';mb.style.color=on?'#fff':'#161616';mb.setAttribute('aria-pressed',on)};paint();
+ mb.onclick=()=>{const on=document.documentElement.dataset.bg==='maps';if(on)delete document.documentElement.dataset.bg;else document.documentElement.dataset.bg='maps';const u=new URL(location);on?u.searchParams.delete('bg'):u.searchParams.set('bg','maps');history.replaceState(null,'',u);paint();set(u.searchParams.get('c')||'neem')};
+ box.appendChild(mb);
 })();
 </script>
 </body>

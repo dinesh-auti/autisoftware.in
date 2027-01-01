@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abion Bakers &amp; Cafe, Nere Road, Nashik</title>
 <meta name="description" content="A cafe and bakery under the trees on Nere Road, Nashik. Coffee, pizza, bao, sandwiches and fresh bakes. Since 2010.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,7 +130,11 @@ a{color:inherit}
 .dish .d{grid-column:2/4;font-size:.95rem;color:#CFE3C9}
 .mk{width:13px;height:13px;border:1.5px solid;border-radius:2px;display:grid;place-items:center;transform:translateY(1px)}
 .mk::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-.mk.veg{color:#7FD08A}.mk.nv{color:#F08A6E}
+.mk.veg{color:#7FD08A}.mk.nv{color:#F08A6E}.mk.egg{color:#F2C94C}
+.mk.nv::after{width:0;height:0;border-radius:0;background:none;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-bottom:6px solid currentColor}
+.only-sp .sp{display:none!important}
+.mks{display:inline-flex;gap:4px;min-width:13px}
+.dish .sp{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:999px;background:var(--cream);color:var(--neem);font:800 .62rem/1.6 var(--font);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
 .menu .mock{background:#EEF2FF}
 
 
@@ -155,11 +159,18 @@ a{color:inherit}
 
 /* logo stamp: stuck on the nav bar, and big in the footer */
 .word{display:inline-flex;align-items:center;gap:12px}
-.word .stamp{width:58px;height:58px;margin:-6px 0 -22px;transform:rotate(-6deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));transition:transform .2s}
-.word:hover .stamp{transform:rotate(0)}
+.word .stamp{width:58px;height:58px;margin:-6px 0 -22px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
 .foot .wrap{position:relative}
-.foot-stamp{position:absolute;right:0;top:-8px;width:clamp(120px,14vw,200px);height:auto;transform:rotate(7deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.foot-stamp{position:absolute;right:0;top:-8px;width:clamp(120px,14vw,200px);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
 @media (max-width:700px){.foot-stamp{position:static;margin-bottom:24px;width:120px}}
+
+/* map version: ?bg=maps puts one light world map, drawn in the menu card's style, behind the whole page */
+html[data-bg=maps] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/maps/world.jpg) center/cover no-repeat;opacity:.24}
+html[data-bg=maps] .table img{mix-blend-mode:multiply;filter:url(#lift-concrete)}
+html[data-bg=maps] body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
+  --air:repeating-linear-gradient(-45deg,#8B3A2E 0 16px,transparent 16px 30px,#233C54 30px 46px,transparent 46px 60px);
+  background:var(--air) left top/10px 100% no-repeat,var(--air) right top/10px 100% no-repeat}
+html[data-bg=maps] .nav{background:rgba(236,232,225,.82)}
 /* chef: one big portrait, the story, then him at work */
 .chef-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:stretch}
 .chef-text{display:flex;flex-direction:column;padding:clamp(8px,1vw,16px) 0}
@@ -171,6 +182,13 @@ a{color:inherit}
 .chef-role{margin-top:8px;color:var(--neem);font-weight:700}
 .chef .intro{margin-top:18px}
 .best{margin-top:26px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px;padding:0;list-style:none;counter-reset:p}
+.path li{position:relative;padding:18px 10px 0 0;border-top:2px solid var(--ink);font-size:.9rem;line-height:1.3}
+.path li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--concrete);border:2px solid var(--ink)}
+.path li:last-child::before{background:var(--neem);border-color:var(--neem)}
+.path b{display:block;font-weight:800}
+.path span{display:block;margin-top:3px;color:var(--ink-2)}
+@media (max-width:700px){.path{grid-template-columns:1fr}.path li{border-top:0;border-left:2px solid var(--ink);padding:0 0 16px 20px}.path li::before{left:-7px;top:2px}}
 .best .k{display:block;margin:0 0 8px 4px;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neem)}
 .best ul{border:1.5px solid var(--ink);border-radius:16px;padding:6px 16px;background:var(--concrete)}
 .best li{padding:11px 0;font-weight:600}
@@ -260,12 +278,13 @@ a{color:inherit}
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lift-concrete" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.0805 0 0 0 0  0 1.0991 0 0 0  0 0 1.1283 0 0  0 0 0 1 0"/></filter></svg>
 <main>
 <section class="hero" id="top">
   <div class="hero-in">
     <h1 class="hero-h"><span class="sr">Abion Bakers &amp; Cafe: </span><span class="h-a">Good things</span><em>come <i>slow.</i></em></h1>
     <div class="table" role="img" aria-label="A latte, a croissant on a linen napkin, a slice of chocolate cake and a plate of omelette with toasted sourdough, seen from above">
-      <img src="img/table.jpg" width="1680" height="1428" alt="" fetchpriority="high">
+      <img src="img/table.jpg?v=2" width="1680" height="1428" alt="" fetchpriority="high">
       <img class="front" src="img/table-cup.png" width="492" height="480" alt="">
     </div>
     <div class="hero-side">
@@ -279,11 +298,11 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <div class="lk"><h2 class="big">What's the <em><i>plan?</i></em></h2></div>
-      <div><p class="intro">Pick one. We'll tell you what to order, when to come and where to sit.</p><p class="mock">Avocado toast and the burger aren't on the menu card we have. Send their prices. Is the bao price for one or for the board of three?</p></div>
+      <div><p class="intro">Pick one. We'll tell you what to order, when to come and where to sit.</p><p class="mock">Prices are from the new menu. Is the bao price for one or for the board of three?</p></div>
     </div>
     <div class="pv-a"><div class="pa-grid">
-      <article class="pa-card light" style="--bd:#E3A93B"><img src="img/plan-work.jpg" alt="Avocado toast with tomato and olives on a wooden board, with a latte" loading="lazy"><div class="pa-body"><span class="pa-when">Before noon · Wi-Fi and sockets</span><h3>Work mode</h3><p>Mornings are quiet. Avocado toast, a latte and a socket to plug in. Stay as long as the work takes.</p><div class="ol"><span class="k2">What to order</span><ul><li>Avocado Toast<b>ask us</b></li><li>Café Latte<b>₹180</b></li></ul></div><a class="btn" href="#menu">See the menu</a></div></article>
-      <article class="pa-card" style="--bd:#1F5E63"><img src="img/plan-hangout.jpg" alt="A burger with nachos and a peach iced tea on a wooden board" loading="lazy"><div class="pa-body"><span class="pa-when">Weekend afternoons · Garden tables</span><h3>Hangout</h3><p>Push two tables together and get a burger each, nachos on the side and a peach iced tea. Nobody's checking the time.</p><div class="ol"><span class="k2">What to order</span><ul><li>Burger with nachos<b>ask us</b></li><li>Peach Iced Tea<b>₹150</b></li></ul></div><a class="btn" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book for a group</a></div></article>
+      <article class="pa-card light" style="--bd:#E3A93B"><img src="img/plan-work.jpg" alt="Avocado toast with tomato and olives on a wooden board, with a latte" loading="lazy"><div class="pa-body"><span class="pa-when">Before noon · Wi-Fi and sockets</span><h3>Work mode</h3><p>Mornings are quiet. Avocado toast, a latte and a socket to plug in. Stay as long as the work takes.</p><div class="ol"><span class="k2">What to order</span><ul><li>Avocado on Toast<b>₹310</b></li><li>Café Latte<b>₹180</b></li></ul></div><a class="btn" href="#menu">See the menu</a></div></article>
+      <article class="pa-card" style="--bd:#1F5E63"><img src="img/plan-hangout.jpg" alt="A burger with nachos and a peach iced tea on a wooden board" loading="lazy"><div class="pa-body"><span class="pa-when">Weekend afternoons · Garden tables</span><h3>Hangout</h3><p>Push two tables together and get a burger each, nachos on the side and a peach iced tea. Nobody's checking the time.</p><div class="ol"><span class="k2">What to order</span><ul><li>Roasted Chicken Burger<b>₹250</b></li><li>Nachos<b>₹280</b></li><li>Peach Iced Tea<b>₹150</b></li></ul></div><a class="btn" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book for a group</a></div></article>
       <article class="pa-card" style="--bd:#B8402B"><img src="img/plan-date.jpg" alt="Three paneer bao on a long wooden board, with a café mocha" loading="lazy"><div class="pa-body"><span class="pa-when"><span class="sunset">After sunset, till 10 PM</span></span><h3>Date night</h3><p>Copper lamps come on, the garden goes dark outside. Share a board of bao and a mocha. Book so the table's waiting.</p><div class="ol"><span class="k2">What to order</span><ul><li>Paneer Chilli Bao<b>₹310</b></li><li>Café Mocha<b>₹210</b></li></ul></div><a class="btn" href="https://www.district.in/dining/nashik/albion-bakers-and-cafe-college-road/book" target="_blank" rel="noopener">Book a table</a></div></article>
     </div></div>
   </div>
@@ -295,29 +314,36 @@ a{color:inherit}
       <div class="lk"><h2 class="big">The <em><i>menu.</i></em></h2></div>
       <div>
         <div class="filters" role="group" aria-label="Filter the menu" id="filters"></div>
-        <div class="legend"><span><i class="mk veg" aria-hidden="true"></i>Veg</span><span><i class="mk nv" aria-hidden="true"></i>Non-veg</span><span>Prices in ₹</span></div>
+        <div class="legend"><span><i class="mk veg" aria-hidden="true"></i>Veg</span><span><i class="mk nv" aria-hidden="true"></i>Non-veg</span><span><i class="mk egg" aria-hidden="true"></i>Egg</span><span>Prices in ₹, GST as applicable</span></div>
       </div>
     </div>
     <div class="courses" id="courses"></div>
-    <p class="mock">Items and prices are from the menu card photo. Margherita and Golden Delight prices were hidden, so they say "ask us".</p>
+    <p class="mock">Full menu from FINAL_menu_PRINT.pdf (Jan 2027). The card marks the pasta non-veg price but not which meat.</p>
   </div>
 </section>
 
 <section class="sec chef" id="chef">
   <div class="wrap">
     <div class="chef-in">
-      <figure class="chef-portrait"><img src="img/real/chef.jpg" alt="Chef Amey Purohit in his whites, tossing a pan as flames leap up in the kitchen" loading="lazy"></figure>
+      <figure class="chef-portrait"><img src="img/real/chef.jpg" alt="Chef Ameya Purohit in his whites, tossing a pan as flames leap up in the kitchen" loading="lazy"></figure>
       <div class="chef-text">
         <h2 class="big">Meet <em>the <i>chef.</i></em></h2>
-        <p class="chef-name">Amey Purohit</p>
-        <p class="chef-role">Head chef</p>
-        <p class="intro">Amey runs the kitchen behind the red cottage. He likes a hot pan and a short wait: sauces made in the morning, bao steamed to order, and nothing on the pass that he would not eat himself.</p>
-        <div class="best"><span class="k">What he does best</span><ul><li>Paneer Chilli Bao</li><li>Pesto Mushroom Pizza</li><li>Tandoori Paneer Sandwich</li></ul></div>
-        <p class="mock">Demo text. His role, the lines about him and the three dishes are placeholders; change them to the real ones.</p>
+        <p class="chef-name">Ameya Purohit</p>
+        <p class="chef-role">Head chef, trained in patisserie</p>
+        <p class="intro">Ameya trained in hotel management and spent three years in the kitchens of The Orchid in Mumbai. He then went to London for a postgraduate diploma in patisserie and confectionery, and stayed on to work there for four years. Now he brings both back to Nere Road: a hotel kitchen&rsquo;s discipline on the pan, a pastry chef&rsquo;s patience with the oven.</p>
+        <ol class="path" aria-label="Ameya&rsquo;s path">
+          <li><b>Hotel management</b><span>Graduate</span></li>
+          <li><b>The Orchid, Mumbai</b><span>3 years</span></li>
+          <li><b>Patisserie &amp; confectionery</b><span>PG diploma, London</span></li>
+          <li><b>London kitchens</b><span>4 years</span></li>
+          <li><b>Abion, Nashik</b><span>Head chef</span></li>
+        </ol>
+        <div class="best"><span class="k">What he does best</span><ul><li>Grilled chicken with tossed vegetables</li><li>Every bao on the menu</li><li>Pesto Mushroom Pizza</li></ul></div>
+        <p class="mock">Check the hotel name and the diploma wording with him.</p>
       </div>
     </div>
     <div class="at-work">
-      <figure><img src="img/real/chef-plating.jpg" alt="Chef Amey Purohit plating a board of bao in the dining room" loading="lazy" style="object-position:50% 40%"><figcaption>Plating</figcaption></figure>
+      <figure><img src="img/real/chef-plating.jpg" alt="Chef Ameya Purohit plating a board of bao in the dining room" loading="lazy" style="object-position:50% 40%"><figcaption>Plating</figcaption></figure>
       <figure><img src="img/real/chef-toss.jpg" alt="Vegetables flying up from a pan over the flame" loading="lazy"><figcaption>On the flame</figcaption></figure>
       <figure><img src="img/real/chef-pour.jpg" alt="Sauce poured from a pan onto a plate of rice and greens" loading="lazy"><figcaption>The sauce</figcaption></figure>
       <figure><img src="img/real/chef-plate.jpg" alt="Hands finishing a plate of grilled chicken with greens and dip" loading="lazy"><figcaption>The finish</figcaption></figure>
@@ -371,7 +397,7 @@ a{color:inherit}
         <a class="btn btn-main" href="https://www.google.com/maps/dir/?api=1&amp;destination=20.0046985%2C73.7578038" target="_blank" rel="noopener">Get directions</a>
         <a class="btn btn-alt" href="#" aria-disabled="true">Follow on Instagram</a>
       </div>
-      <p class="mock">Confirm the opening time and the Instagram handle. The number is Chef Amey&rsquo;s; check he&rsquo;s happy for it to be public.</p>
+      <p class="mock">Confirm the opening time and the Instagram handle. The number is Chef Ameya&rsquo;s; check he&rsquo;s happy for it to be public.</p>
     </div>
     <div class="map"><iframe title="Map showing Abion Bakers and Cafe on Nere Road, Nashik" src="https://maps.google.com/maps?q=20.0046985,73.7578038&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
@@ -396,41 +422,40 @@ a{color:inherit}
 <script>
 // menu, from the cafe's menu card
 const MENU=[
-  {id:'pizza',name:'Pizza',note:'10-inch only',items:[
-    ['Pesto Mushroom','Mushrooms with basil pesto and mozzarella',400,'v'],['Pesto Chicken','Grilled chicken with basil pesto and mozzarella',450,'n'],
-    ['Tomato & Basil','Fresh tomatoes, basil and mozzarella',350,'v'],['Golden Delight','Sweet corn and mozzarella with melted cheese',null,'v'],
-    ['Margherita','Tomato, mozzarella and fresh basil',null,'v'],['Farmhouse','Garden vegetables and cheese',400,'v'],
-    ['Chicken Sausage','Chicken sausage and mozzarella',450,'n'],['Mexican Salami','Spiced salami with mozzarella',450,'n']]},
-  {id:'bao',name:'Bao & garlic bread',note:'',items:[
-    ['Teriyaki Chicken Bao','Soft steamed bun, teriyaki chicken, vegetables',310,'n'],['Paneer Chilli Bao','Soft steamed bun, chilli paneer, vegetables',310,'v'],
-    ['Teriyaki Paneer Bao','Soft steamed bun, teriyaki paneer, vegetables',310,'v'],['Chicken Chilli Bao','Spicy chicken and chilli',310,'n'],
-    ['Cheese Garlic Bread','Garlic butter bread with melted cheese',210,'v'],['Flatbreads','Freshly baked flatbread',310,'v']]},
-  {id:'sandwiches',name:'Sandwiches',note:'Make it a croissant +70, extra cheese +50',items:[
-    ['Greek Salad Sandwich','Fresh vegetables, feta and pesto',280,'v'],['Creamy Mushroom Sandwich','Creamy mushrooms with melted cheese',280,'v'],
-    ['SLT','Chicken salami, lettuce, tomato, house seasoning',280,'n'],['Tandoori Paneer Sandwich','Paneer, capsicum and onion in tandoori marinade',280,'v'],
-    ['Chicken Salad Sandwich','Grilled chicken, lettuce, creamy mayo',280,'n'],['Classic Veg Sandwich','Fresh vegetables, cheese, creamy spread',210,'v'],
-    ['Grilled Cheese Sandwich','Layers of melted cheese, golden crust',210,'v'],['Cheese & Tomato Sandwich','Cheese, tomato, cracked black pepper',210,'v'],
-    ['Lettuce & Tomato Sandwich','Crisp lettuce, ripe tomato',210,'v']]},
-  {id:'drinks',name:'Coffee & coolers',note:'',items:[
-    ['Cortado','Equal parts espresso and steamed milk',180,'v'],['Café Latte','Espresso with steamed milk',180,'v'],
-    ['Café Mocha','Espresso, chocolate and steamed milk',210,'v'],['Cold Coffee','Blended with milk and ice',180,'v'],
-    ['Lemon Iced Tea','Black tea with fresh lemon',150,'v'],['Peach Iced Tea','Iced tea with sweet peach',150,'v'],
-    ['Spicy Guava','Guava juice, spices, a hint of chilli',150,'v'],['Green Ocean','Mint and apple, cold',150,'v']]}
+  {"id": "eggs", "name": "Eggs", "note": "Served with sourdough toast", "items": [["Eggs Benedict", "Poached eggs on toast, topped with hollandaise", 210, "e*"], ["Scrambled Eggs", "Fresh eggs, gently scrambled with butter", 180, "e*"], ["Mushroom Omelette", "Mushrooms folded into seasoned eggs", 180, "e"], ["Fried Egg", "Two sunny-side eggs, crisp edges, runny yolk", 160, "e"], ["Cheese Omelette", "Melted cheese folded into fresh eggs", 180, "e"], ["Masala Omelette", "Onion, tomato, capsicum and green chillies", 180, "e"], ["Chicken Sausage Omelette", "Chopped chicken sausage folded into seasoned eggs", 210, "n"]]},
+  {"id": "salads", "name": "Salads", "note": "", "items": [["Greek Salad", "Tomato, cucumber, onion, feta and balsamic dressing", 250, "v*"], ["Chicken Caesar Salad", "Crisp lettuce, roasted chicken, classic Caesar dressing", 310, "n*"], ["Caesar Salad", "Crisp lettuce, croutons and Caesar dressing", 250, "v"], ["Pasta Salad", "Pasta, fresh vegetables and creamy mayonnaise", 250, "v"], ["Chicken Pasta Salad", "Pasta, vegetables, chicken and creamy mayonnaise", 310, "n"], ["Protein Rich Salad", "Mixed sprouts and vegetables, light vinaigrette", 250, "v"], ["Watermelon & Feta", "Fresh watermelon with creamy feta. Seasonal", 250, "v"], ["Lettuce & Egg Salad", "Fresh lettuce, boiled eggs and creamy mayonnaise", 250, "e"]]},
+  {"id": "sandwiches", "name": "Sandwiches", "note": "Make it a croissant +70 · Extra cheese +50", "items": [["Greek Salad Sandwich", "Fresh vegetables, feta cheese and pesto", 280, "v*"], ["Creamy Mushroom Sandwich", "Creamy mushrooms with melted cheese", 280, "v*"], ["SLT", "Chicken salami, lettuce, tomato, house seasoning", 280, "n*"], ["Classic Veg Sandwich", "Fresh vegetables, cheese and creamy spread", 210, "v"], ["Grilled Cheese Sandwich", "Layers of melted cheese, golden crust", 210, "v"], ["Lettuce & Tomato Sandwich", "Crisp lettuce, ripe tomatoes, light seasoning", 210, "v"], ["Cheese & Tomato Sandwich", "Cheese, tomatoes, salt and cracked black pepper", 210, "v"], ["Tandoori Paneer Sandwich", "Paneer, capsicum and onion in tandoori marinade", 280, "v"], ["Chicken Salad Sandwich", "Grilled chicken, lettuce and creamy mayonnaise", 280, "n"]]},
+  {"id": "bruschetta", "name": "Bruschetta & calzones", "note": "", "items": [["Tomato Basil Bruschetta", "Tomatoes, basil and balsamic on grilled sourdough", 280, "v*"], ["Charred Pepper Bruschetta", "Roasted peppers, olive oil, herbs, balsamic", 280, "v*"], ["Veg Calzone", "Roasted vegetables and cheese in folded pizza dough", 310, "v"], ["Chicken Salami Calzone", "Chicken salami and melted cheese in pizza dough", 350, "n"]]},
+  {"id": "burgers", "name": "Burgers & toasts", "note": "", "items": [["Mushrooms on Toast", "Buttered mushrooms on sourdough", 250, "v*"], ["Avocado on Toast", "Guacamole on sourdough", 310, "v*"], ["Roasted Chicken Burger", "Roasted chicken, lettuce, creamy burger sauce", 250, "n*"], ["Cheese Chilli Toast", "Gratinated cheese and chilli on sourdough", 210, "v"], ["Classic Veg Burger", "Vegetable patty, lettuce, tomato, signature sauce", 180, "v"]]},
+  {"id": "bao", "name": "Bao & garlic bread", "note": "", "items": [["Teriyaki Chicken Bao", "Soft steamed bun, teriyaki chicken and vegetables", 310, "n"], ["Paneer Chilli Bao", "Soft steamed bun, chilli paneer and vegetables", 310, "v"], ["Teriyaki Paneer Bao", "Soft steamed bun, teriyaki paneer and vegetables", 310, "v"], ["Chicken Chilli Bao", "Soft steamed bao, spicy chicken and chilli", 310, "n"], ["Cheese Garlic Bread", "Garlic butter bread topped with melted cheese", 210, "v"], ["Flatbreads", "Freshly baked flatbread", 310, "v"]]},
+  {"id": "appetizers", "name": "Appetizers", "note": "", "items": [["Nachos", "Corn tortilla chips with classic Mexican dips", 280, "v*"], ["Classic Fries", "Potato fries with sea salt", 160, "v"], ["Peri Peri Fries", "Crispy fries in spicy peri peri seasoning", 180, "v"], ["Cheesy Fries", "Golden fries topped with melted cheese", 250, "v"], ["Chicken Nuggets", "Crispy chicken bites, juicy centre", 250, "n"], ["Jalapeño Cheese Balls", "Crispy cheese bites, spicy jalapeño filling", 250, "v"], ["Honey Chilli Potato", "Crispy potatoes in honey chilli glaze", 310, "v"], ["Crispy Lotus Stem", "Thin lotus stem crisps, Asian seasoning", 310, "v"]]},
+  {"id": "meals", "name": "House meals", "note": "", "items": [["Vegetable Au Gratin", "Vegetables baked in creamy cheese sauce, with focaccia", 350, "v*"], ["Grilled Chicken with Tossed Vegetables", "Grilled chicken breast, buttered vegetables, rice and gravy", 450, "n*"], ["Mezze Platter", "Pita, falafel, hummus and pickled vegetables", 450, "v*"], ["Thai Curry", "Thai curry with fragrant steamed rice", 350, "v"], ["Chicken Thai Curry", "Thai curry with fragrant steamed rice", 400, "n"], ["Grilled Cottage Cheese with Tossed Vegetables", "Grilled paneer, buttered vegetables, rice and gravy", 450, "v"], ["Veg Burrito Bowl", "Rice, kidney beans and butter-tossed vegetables", 350, "v"], ["Chicken Burrito Bowl", "Rice, kidney beans and grilled chicken", 450, "n"]]},
+  {"id": "pasta", "name": "Pasta", "note": "Veg ₹350 · Non-veg ₹400", "items": [["Aglio Olio", "Spaghetti tossed with garlic and olive oil", [350, 400], "b*"], ["Lasagna", "Layers of pasta, sauce and cheese, baked golden", [350, 400], "b*"], ["Ravioli", "Stuffed pasta in your choice of sauce. Ask for today’s filling", [350, 400], "b*"], ["Alfredo", "Creamy white sauce", [350, 400], "b"], ["Alfresto", "Creamy white sauce with fresh basil pesto", [350, 400], "b"], ["Marinara", "Classic tomato sauce with herbs and garlic", [350, 400], "b"], ["Pesto", "Fresh basil pesto with olive oil", [350, 400], "b"], ["Mac ’n’ Cheese", "Macaroni baked in a rich, creamy cheese sauce", [350, 400], "b"]]},
+  {"id": "pizza", "name": "Pizza", "note": "10-inch only", "items": [["Pesto Mushroom", "Mushrooms, basil pesto and mozzarella", 400, "v*"], ["Pesto Chicken", "Grilled chicken, basil pesto and mozzarella", 450, "n*"], ["Tomato & Basil", "Fresh tomatoes, basil and mozzarella", 350, "v"], ["Golden Delight", "Sweet corn and mozzarella, topped with melted cheese", 350, "v"], ["Margherita", "Tomato, mozzarella and fresh basil", 350, "v"], ["Farmhouse", "Garden vegetables and cheese", 400, "v"], ["Chicken Sausage", "Chicken sausage and mozzarella", 450, "n"], ["Mexican Salami", "Spiced salami with mozzarella", 450, "n"]]},
+  {"id": "hot", "name": "Coffee & hot chocolate", "note": "", "items": [["Hot Chocolate", "Creamy, made with rich cocoa", 180, "*"], ["Belgian Hot Chocolate", "Premium Belgian chocolate, richer", 350, ""], ["Nutella Hot Chocolate", "Hot chocolate blended with Nutella", 200, ""], ["Cappuccino", "Espresso, steamed milk and foam", 180, ""], ["Americano", "Espresso finished with hot water", 160, ""], ["Espresso", "A rich, concentrated shot", 140, ""], ["Doppio", "Double shot of espresso", 160, ""], ["Affogato", "Espresso over a scoop of vanilla ice cream", 180, ""], ["Cortado", "Equal parts espresso and steamed milk", 180, ""], ["Café Latte", "Smooth espresso with steamed milk", 180, ""], ["Café Mocha", "Espresso, chocolate and steamed milk", 210, ""], ["Spanish Latte", "Espresso, milk and condensed milk", 210, ""]]},
+  {"id": "cold", "name": "Cold coffee & coolers", "note": "", "items": [["Cold Coffee", "Coffee blended with milk and ice", 180, ""], ["Iced Latte", "Espresso, chilled milk and ice", 150, ""], ["Iced Americano", "Espresso over chilled water and ice", 150, ""], ["Midnight Sparkle", "Espresso topped with crisp tonic water", 180, ""], ["Lemon Iced Tea", "Black tea with fresh lemon", 150, ""], ["Peach Iced Tea", "Iced tea with sweet peach", 150, ""], ["Spicy Guava", "Guava juice, spices, a hint of chilli", 150, ""], ["Green Ocean", "Mint and apple", 150, ""], ["Virgin Mojito", "Mint, lime and soda", 150, ""], ["Watermelon Mojito", "Fresh watermelon, mint, lime and soda", 150, ""]]},
+  {"id": "smoothies", "name": "Smoothies & shakes", "note": "", "items": [["Dates & Coffee", "Date purée, milk and an espresso shot", 250, "*"], ["Morning Smoothie", "Banana, milk, almonds, honey", 250, ""], ["Almond Avocado", "Almonds, avocado, milk, honey", 350, ""], ["Blueberry Cashew", "Fresh blueberry, cashew, milk, honey", 450, ""], ["Mango", "Fresh mango, milk, honey. Seasonal", 350, ""], ["Strawberry Walnut", "Fresh strawberry, walnuts, milk, honey. Seasonal", 250, ""], ["Kit-Kat Shake", "Chocolate ice cream, milk and Kit Kat", 200, ""], ["Oreo Shake", "Creamy chocolate shake with Oreo", 200, ""], ["Ferrero Rocher Shake", "Chocolate ice cream with Ferrero Rocher", 250, ""]]},
+  {"id": "desserts", "name": "Desserts", "note": "", "items": [["Kunafa", "Crisp pastry layered with cheese and sugar syrup", 300, "*"], ["Chocolate Croissant", "Crisp croissant filled and topped with chocolate", 250, "*"], ["Cheesecake", "Creamy, on a buttery biscuit base", 200, ""], ["Pastry", "Freshly baked, seasonal flavours", 150, ""], ["Brownie with Ice Cream", "Warm chocolate brownie, vanilla ice cream", 200, ""], ["Dessert of the Day", "Ask for today’s special", 200, ""]]}
 ];
 (function(){
   const f=document.getElementById('filters'), list=document.getElementById('courses');
-  const opts=[{id:'all',name:'All'},...MENU.map(c=>({id:c.id,name:c.name}))];
+  const opts=[{id:'sp',name:'Chef\u2019s specials'},{id:'all',name:'Everything'},...MENU.map(c=>({id:c.id,name:c.name}))];
   f.innerHTML=opts.map((o,i)=>`<button class="filter" type="button" data-id="${o.id}" aria-pressed="${i===0}">${o.name}</button>`).join('');
   const esc=s=>s.replace(/&/g,'&amp;');
   function render(id){
-    list.innerHTML=MENU.filter(c=>id==='all'||c.id===id).map(c=>
+    const src=id==='sp'?MENU.map(c=>({...c,note:'',items:c.items.filter(x=>x[3].includes('*'))})).filter(c=>c.items.length):MENU.filter(c=>id==='all'||c.id===id);
+    list.classList.toggle('only-sp',id==='sp');
+    list.innerHTML=src.map(c=>
       `<div class="course"><h3>${esc(c.name)}${c.note?`<small>${c.note}</small>`:''}</h3>`+
-      c.items.map(([n,d,p,t])=>`<div class="dish"><i class="mk ${t==='v'?'veg':'nv'}"><span class="sr">${t==='v'?'Veg':'Non-veg'}</span></i><span class="n">${esc(n)}</span><span class="p${p?'':' ask'}">${p?'₹'+p:'ask us'}</span><span class="d">${d}</span></div>`).join('')+
+      c.items.map(([n,d,p,t])=>{const k=t.replace('*',''),sp=t.includes('*');
+        const mk=k==='v'?'<i class="mk veg"><span class="sr">Veg</span></i>':k==='n'?'<i class="mk nv"><span class="sr">Non-veg</span></i>':k==='e'?'<i class="mk egg"><span class="sr">Egg</span></i>':k==='b'?'<i class="mk veg"><span class="sr">Veg or</span></i><i class="mk nv"><span class="sr">non-veg</span></i>':'';
+        const price=Array.isArray(p)?`₹${p[0]} / ₹${p[1]}`:p?'₹'+p:'ask us';
+        return `<div class="dish"><span class="mks">${mk}</span><span class="n">${esc(n)}${sp?'<b class="sp">Chef\u2019s special</b>':''}</span><span class="p${p?'':' ask'}">${price}</span><span class="d">${esc(d)}</span></div>`}).join('')+
       `</div>`).join('');
   }
   f.addEventListener('click',e=>{const b=e.target.closest('.filter'); if(!b) return;
     f.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b)); render(b.dataset.id);});
-  render('all');
+  render('sp');
 })();
 
 // sunset in Nashik today (NOAA approximation)
@@ -456,9 +481,15 @@ document.getElementById('note-toggle').addEventListener('click',e=>{
 (function(){
  const C={neem:['#2E5A39','#24482D','Neem green'],navy:['#1F3A5F','#172C48','Stamp navy'],terracotta:['#A63D26','#86301E','Terracotta'],teal:['#1F5E63','#17484C','Deep teal'],aubergine:['#4A2A44','#3A2035','Aubergine'],espresso:['#4A2F22','#3A241A','Espresso'],olive:['#55602A','#434C20','Olive'],ink:['#1E2430','#151A23','Ink']};
  const box=document.getElementById('swatch');
- function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
+ const U0=new URL(location);if(U0.searchParams.get('bg')==='maps')document.documentElement.dataset.bg='maps';
+ function set(k){const v=C[k]||C.neem;document.documentElement.style.setProperty('--neem',v[0]);document.documentElement.style.setProperty('--neem-2',v[1]);const u=new URL(location);u.searchParams.set('c',k);history.replaceState(null,'',u);document.querySelectorAll('a[href$=".html"],a[href*=".html#"],a[href*=".html?"]').forEach(l=>{const h=new URL(l.getAttribute('href'),location);if(h.origin!==location.origin)return;h.searchParams.set('c',k);if(document.documentElement.dataset.bg==='maps')h.searchParams.set('bg','maps');else h.searchParams.delete('bg');l.href=h.pathname.split('/').pop()+h.search+h.hash});[...box.children].forEach(b=>b.style.outline=b.dataset.k===k?'2px solid #161616':'none')}
  Object.entries(C).forEach(([k,v])=>{const b=document.createElement('button');b.dataset.k=k;b.title=v[2];b.setAttribute('aria-label',v[2]);b.style.cssText='width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline-offset:1px;background:'+v[0];b.onclick=()=>set(k);box.appendChild(b)});
  set(new URL(location).searchParams.get('c')||'neem');
+ const mb=document.createElement('button');mb.type='button';mb.textContent='Maps';mb.setAttribute('aria-pressed',document.documentElement.dataset.bg==='maps');
+ mb.style.cssText='border:0;border-radius:999px;padding:0 12px;margin-left:4px;font:700 .75rem var(--font);cursor:pointer';
+ const paint=()=>{const on=document.documentElement.dataset.bg==='maps';mb.style.background=on?'#161616':'#eee';mb.style.color=on?'#fff':'#161616';mb.setAttribute('aria-pressed',on)};paint();
+ mb.onclick=()=>{const on=document.documentElement.dataset.bg==='maps';if(on)delete document.documentElement.dataset.bg;else document.documentElement.dataset.bg='maps';const u=new URL(location);on?u.searchParams.delete('bg'):u.searchParams.set('bg','maps');history.replaceState(null,'',u);paint();set(u.searchParams.get('c')||'neem')};
+ box.appendChild(mb);
 })();
 </script>
 </body>
