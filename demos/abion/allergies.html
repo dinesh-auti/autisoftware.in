@@ -83,7 +83,7 @@ a{color:inherit}
 .menu .lk>.dv b{background:#F2B8A4}
 
 /* sections */
-.sec{padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--ink)}
+.sec{padding:clamp(72px,9vw,128px) 0}
 #plan{border-top:0;padding-top:clamp(24px,3vw,48px)}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:clamp(40px,5vw,72px)}
 
@@ -170,6 +170,7 @@ html[data-bg=maps] .table img{mix-blend-mode:multiply;filter:url(#lift-concrete)
 html[data-bg=maps] body::after{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;
   --air:repeating-linear-gradient(-45deg,#8B3A2E 0 16px,transparent 16px 30px,#233C54 30px 46px,transparent 46px 60px);
   background:var(--air) left top/10px 100% no-repeat,var(--air) right top/10px 100% no-repeat}
+html[data-bg=maps] .spot{background:transparent}
 html[data-bg=maps] .nav{background:rgba(236,232,225,.82)}
 /* chef: one big portrait, the story, then him at work */
 .chef-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px);align-items:stretch}
@@ -321,7 +322,7 @@ html[data-bg=maps] .nav{background:rgba(236,232,225,.82)}
 .ws dd{margin:2px 0 0;font-weight:700}
 .ws .btn{margin-top:20px;align-self:flex-start;background:var(--cream);color:var(--ink)}
 .ws.light .btn{background:var(--ink);color:var(--cream)}
-.private{margin-top:clamp(48px,6vw,88px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
+.private{margin-top:clamp(48px,6vw,88px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(32px,4vw,56px)}
 .private img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
 .private .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media (max-width:900px){.ws-hero,.ws-grid,.private{grid-template-columns:1fr}.ws{min-height:0}}
